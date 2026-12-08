@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take warfarin 2.5 mg orally once daily. Take atorvastatin 20 mg once daily at bedtime. Take amlodipine 10 mg once daily.",
+  "response": "Tome warfarin 2.5 mg orally once daily. Tome atorvastatin 20 mg once daily at bedtime. Tome amlodipine 10 mg once daily."
+}

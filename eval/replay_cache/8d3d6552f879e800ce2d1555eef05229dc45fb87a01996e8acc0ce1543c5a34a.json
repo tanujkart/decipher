@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Apply fentanyl 25 mcg/hour patch every 72 hours.",
+  "response": "Thoa fentanyl 25 mcg/hour patch every 72 hours."
+}

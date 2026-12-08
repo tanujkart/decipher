@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome clarithromycin 500 mg orally every 12 hours for 14 days.",
+  "response": "Take clarithromycin 500 mg orally every 12 hours for 14 days."
+}

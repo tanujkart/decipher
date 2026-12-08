@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight.",
+  "response": "Take doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight."
+}

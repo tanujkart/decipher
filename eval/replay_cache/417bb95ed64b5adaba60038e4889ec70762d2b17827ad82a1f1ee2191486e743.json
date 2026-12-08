@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "U\u1ed1ng atorvastatin 40 mg orally once daily at bedtime. Do not drink grapefruit juice. Schedule a follow-up visit in 6 weeks.",
+  "response": "Take atorvastatin 40 mg orally once daily at bedtime. Do not drink grapefruit juice. Schedule a follow-up visit in 6 weeks."
+}

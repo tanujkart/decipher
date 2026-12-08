@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "H\u00edt albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath.",
+  "response": "{\"medications\": [{\"drug\": \"albuterol\", \"dose_value\": 2, \"dose_unit\": \"puff\", \"route\": \"inhaled\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

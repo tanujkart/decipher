@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "U\u1ed1ng metformin 500 mg twice daily with meals for 30 days. U\u1ed1ng lisinopril 10 mg once daily for blood pressure.",
+  "response": "{\"medications\": [{\"drug\": \"metformin\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 30, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"lisinopril\", \"dose_value\": 10, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

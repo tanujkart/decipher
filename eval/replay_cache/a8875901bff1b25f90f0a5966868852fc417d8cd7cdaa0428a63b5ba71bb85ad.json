@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take azithromycin 250 mg once daily for 5 days.",
+  "response": "Tome azithromycin 250 mg once daily for 5 days."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome gabapentin 300 mg three times daily. May cause dizziness.",
+  "response": "Take gabapentin 300 mg three times daily. May cause dizziness."
+}

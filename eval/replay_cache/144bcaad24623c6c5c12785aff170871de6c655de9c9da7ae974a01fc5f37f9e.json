@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome oxycodone 5 mg by mouth every 6 hours as needed for pain.",
+  "response": "{\"medications\": [{\"drug\": \"oxycodone\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": null, \"interval_hours\": 6, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

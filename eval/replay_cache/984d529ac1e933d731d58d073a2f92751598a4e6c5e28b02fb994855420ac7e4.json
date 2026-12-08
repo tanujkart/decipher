@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome ranitidine 150 mg orally twice daily for 8 weeks.",
+  "response": "{\"medications\": [{\"drug\": \"ranitidine\", \"dose_value\": 150, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 56, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

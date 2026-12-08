@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "en",
+  "input_preview": "Take insulin glargine 20 units subcutaneously at bedtime.",
+  "response": "{\"medications\": [{\"drug\": \"insulin glargine\", \"dose_value\": 20, \"dose_unit\": \"unit\", \"route\": \"subcutaneous\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

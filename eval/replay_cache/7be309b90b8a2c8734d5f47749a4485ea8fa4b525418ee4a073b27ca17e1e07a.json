@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome methotrexate 10 mg orally once weekly on the same day each week.",
+  "response": "Take methotrexate 10 mg orally once weekly on the same day each week."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "Change your wound dressing daily. Keep the wound clean and dry. Watch for signs of infection such as redness or swelling.",
+  "response": "{\"medications\": []}"
+}

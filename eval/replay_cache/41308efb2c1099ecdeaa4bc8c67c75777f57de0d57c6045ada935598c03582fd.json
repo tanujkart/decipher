@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take morphine 10 mg orally every 4 hours as needed for severe pain. Do not drive or operate machinery.",
+  "response": "Tome morphine 10 mg orally every 4 hours as needed for severe pain. Do not drive or operate machinery."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Coloque nitroglycerin 0.4 mg tablet under your tongue as needed for chest pain. May repeat every 5 minutes up to 3 doses.",
+  "response": "Place nitroglycerin 0.4 mg tablet under your tongue as needed for chest pain. May repeat every 5 minutes up to 3 doses."
+}

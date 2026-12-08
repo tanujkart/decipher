@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome sertraline 50 mg once daily. Tome lorazepam 0.5 mg at bedtime as needed for anxiety.",
+  "response": "Take sertraline 50 mg once daily. Take lorazepam 0.5 mg at bedtime as needed for anxiety."
+}

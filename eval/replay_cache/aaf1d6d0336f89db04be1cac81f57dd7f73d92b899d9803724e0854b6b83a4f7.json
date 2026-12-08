@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "U\u1ed1ng insulin aspart 6 units subcutaneously before each meal. U\u1ed1ng insulin glargine 15 units subcutaneously at bedtime.",
+  "response": "Take insulin aspart 6 units subcutaneously before each meal. Take insulin glargine 15 units subcutaneously at bedtime."
+}

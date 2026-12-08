@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Apply hydrocortisone 1% cream topically to the affected area twice daily for 7 days.",
+  "response": "Aplique hydrocortisone 1% cream topically to the affected area twice daily for 7 days."
+}

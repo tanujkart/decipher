@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Take amoxicillin suspension 5 mL orally twice daily for 7 days.",
+  "response": "U\u1ed1ng amoxicillin suspension 5 mL orally twice daily for 7 days."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Take ranitidine 150 mg orally twice daily for 8 weeks.",
+  "response": "U\u1ed1ng ranitidine 150 mg orally twice daily for 8 weeks."
+}

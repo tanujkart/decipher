@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome prednisone 40 mg orally once daily for 5 days. Tome omeprazole 20 mg orally once daily for 30 days.",
+  "response": "Take prednisone 40 mg orally once daily for 5 days. Take omeprazole 20 mg orally once daily for 30 days."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "U\u1ed1ng metformin 500 mg twice daily with meals for 30 days. U\u1ed1ng lisinopril 10 mg once daily for blood pressure.",
+  "response": "Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure."
+}

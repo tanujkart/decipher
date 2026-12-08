@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take lisinopril 20 mg once daily. Take hydrochlorothiazide 25 mg once daily. Take potassium chloride 20 mEq once daily.",
+  "response": "Tome lisinopril 20 mg once daily. Tome hydrochlorothiazide 25 mg once daily. Tome potassium chloride 20 mEq once daily."
+}

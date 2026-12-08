@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "en",
+  "input_preview": "Take doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight.",
+  "response": "{\"medications\": [{\"drug\": \"doxycycline\", \"dose_value\": 100, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 21, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "en",
+  "input_preview": "Take lisinopril 20 mg once daily. Take hydrochlorothiazide 25 mg once daily. Take potassium chloride 20 mEq once daily.",
+  "response": "{\"medications\": [{\"drug\": \"lisinopril\", \"dose_value\": 20, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"hydrochlorothiazide\", \"dose_value\": 25, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"potassium chloride\", \"dose_value\": 20, \"dose_unit\": \"mEq\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome metformin 500 mg twice daily with meals for 30 days. Tome lisinopril 10 mg once daily for blood pressure.",
+  "response": "Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure."
+}

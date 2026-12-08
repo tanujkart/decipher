@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Thoa hydrocortisone 1% cream topically to the affected area twice daily for 7 days.",
+  "response": "Apply hydrocortisone 1% cream topically to the affected area twice daily for 7 days."
+}

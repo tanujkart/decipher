@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "\u0110\u1eb7t diazepam rectal gel 10 mg rectally as needed for seizures.",
+  "response": "Insert diazepam rectal gel 10 mg rectally as needed for seizures."
+}

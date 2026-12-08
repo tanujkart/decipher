@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take metformin 1000 mg twice daily with meals. Monitor your blood sugar daily. Keep a log of your readings. Contact your doctor if readings are above 300.",
+  "response": "Tome metformin 1000 mg twice daily with meals. Monitor your blood sugar daily. Keep a log of your readings. Contact your doctor if readings are above 300."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome alendronate 70 mg orally once weekly on the same day each week. Tome with a full glass of water and do not lie down for 30 minutes.",
+  "response": "Take alendronate 70 mg orally once weekly on the same day each week. Take with a full glass of water and do not lie down for 30 minutes."
+}

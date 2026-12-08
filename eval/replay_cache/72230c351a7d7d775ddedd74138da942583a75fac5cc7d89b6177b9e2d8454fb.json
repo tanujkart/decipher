@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome amlodipine 5 mg once daily. Tome metoprolol 25 mg twice daily. Tome aspirin 81 mg once daily.",
+  "response": "Take amlodipine 5 mg once daily. Take metoprolol 25 mg twice daily. Take aspirin 81 mg once daily."
+}

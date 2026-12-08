@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath.",
+  "response": "Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take oxycodone 5 mg by mouth every 6 hours as needed for pain.",
+  "response": "Tome oxycodone 5 mg by mouth every 6 hours as needed for pain."
+}

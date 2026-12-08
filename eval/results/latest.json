@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-08T21:55:45.734414+00:00",
+  "provider": "replay",
+  "dataset_size": 40,
+  "detection_by_error_type": {
+    "change_dose_number": {
+      "detected": 37,
+      "total": 37,
+      "detection_rate": 1.0
+    },
+    "change_frequency": {
+      "detected": 34,
+      "total": 37,
+      "detection_rate": 0.919
+    },
+    "swap_drug": {
+      "detected": 37,
+      "total": 37,
+      "detection_rate": 1.0
+    },
+    "change_duration": {
+      "detected": 37,
+      "total": 37,
+      "detection_rate": 1.0
+    },
+    "drop_medication": {
+      "detected": 37,
+      "total": 37,
+      "detection_rate": 1.0
+    }
+  },
+  "overall_detection_rate": 0.984,
+  "overall_detected": 182,
+  "overall_total": 185,
+  "false_positive_rate": 0.0,
+  "false_positive_count": 0,
+  "false_positive_total": 40,
+  "avg_pct_needs_review": 100.0,
+  "baseline_comparison": {
+    "description": "Baseline uses Levenshtein similarity < 0.85 as detection threshold",
+    "baseline_detection_by_error": {
+      "change_dose_number": {
+        "detected": 0,
+        "total": 37,
+        "detection_rate": 0.0
+      },
+      "change_frequency": {
+        "detected": 0,
+        "total": 37,
+        "detection_rate": 0.0
+      },
+      "swap_drug": {
+        "detected": 0,
+        "total": 37,
+        "detection_rate": 0.0
+      },
+      "change_duration": {
+        "detected": 0,
+        "total": 37,
+        "detection_rate": 0.0
+      },
+      "drop_medication": {
+        "detected": 37,
+        "total": 37,
+        "detection_rate": 1.0
+      }
+    },
+    "baseline_overall_detection_rate": 0.2,
+    "baseline_false_positive_rate": 0.0
+  }
+}

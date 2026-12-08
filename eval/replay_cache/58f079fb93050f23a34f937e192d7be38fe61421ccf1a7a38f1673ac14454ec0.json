@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "\u0110\u1eb7t diazepam rectal gel 10 mg rectally as needed for seizures.",
+  "response": "{\"medications\": [{\"drug\": \"diazepam\", \"dose_value\": 10, \"dose_unit\": \"mg\", \"route\": \"rectal\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

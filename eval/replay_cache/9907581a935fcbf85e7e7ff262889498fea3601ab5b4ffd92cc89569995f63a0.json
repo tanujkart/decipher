@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome digoxin 0.125 mg orally once daily. Have blood levels checked regularly.",
+  "response": "{\"medications\": [{\"drug\": \"digoxin\", \"dose_value\": 0.125, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

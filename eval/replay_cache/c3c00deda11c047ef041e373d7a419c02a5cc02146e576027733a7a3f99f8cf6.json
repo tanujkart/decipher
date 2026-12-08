@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Take digoxin 0.125 mg orally once daily. Have blood levels checked regularly.",
+  "response": "U\u1ed1ng digoxin 0.125 mg orally once daily. Have blood levels checked regularly."
+}

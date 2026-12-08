@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome colchicine 0.6 mg orally twice daily for 3 days.",
+  "response": "Take colchicine 0.6 mg orally twice daily for 3 days."
+}

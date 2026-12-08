@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Apply triamcinolone 0.1% ointment topically twice daily to the rash for 2 weeks.",
+  "response": "Thoa triamcinolone 0.1% ointment topically twice daily to the rash for 2 weeks."
+}

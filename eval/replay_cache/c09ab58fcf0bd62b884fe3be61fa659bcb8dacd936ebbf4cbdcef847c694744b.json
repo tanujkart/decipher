@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Return to the emergency department if you have difficulty breathing, severe chest pain, or high fever above 103\u00b0F. Call your primary care doctor within 48 hours.",
+  "response": "Return to the emergency department if you have difficulty breathing, severe chest pain, or high fever above 103\u00b0F. Call your primary care doctor within 48 hours."
+}

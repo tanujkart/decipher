@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome lisinopril 10 mg orally once daily.",
+  "response": "Take lisinopril 10 mg orally once daily."
+}

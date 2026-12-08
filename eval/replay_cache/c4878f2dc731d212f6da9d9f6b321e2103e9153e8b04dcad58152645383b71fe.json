@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-vi",
+  "input_preview": "Take warfarin 5 mg by mouth once daily. Monitor INR weekly.",
+  "response": "U\u1ed1ng warfarin 5 mg by mouth once daily. Monitor INR weekly."
+}

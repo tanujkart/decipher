@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Reciba vancomycin 1000 mg intravenously every 12 hours for 7 days.",
+  "response": "Receive vancomycin 1000 mg intravenously every 12 hours for 7 days."
+}

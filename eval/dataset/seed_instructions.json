@@ -1,0 +1,617 @@
+[
+  {
+    "id": "s001",
+    "text": "Take amoxicillin 500 mg by mouth three times daily for 10 days.",
+    "medications": [
+      {
+        "drug": "amoxicillin",
+        "dose_value": 500,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 3.0,
+        "duration_days": 10
+      }
+    ]
+  },
+  {
+    "id": "s002",
+    "text": "Take lisinopril 10 mg orally once daily.",
+    "medications": [
+      {
+        "drug": "lisinopril",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s003",
+    "text": "Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure.",
+    "medications": [
+      {
+        "drug": "metformin",
+        "dose_value": 500,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 30
+      },
+      {
+        "drug": "lisinopril",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s004",
+    "text": "Take warfarin 5 mg by mouth once daily. Monitor INR weekly.",
+    "medications": [
+      {
+        "drug": "warfarin",
+        "dose_value": 5,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s005",
+    "text": "Take insulin glargine 20 units subcutaneously at bedtime.",
+    "medications": [
+      {
+        "drug": "insulin glargine",
+        "dose_value": 20,
+        "dose_unit": "unit",
+        "route": "subcutaneous",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s006",
+    "text": "Take oxycodone 5 mg by mouth every 6 hours as needed for pain.",
+    "medications": [
+      {
+        "drug": "oxycodone",
+        "dose_value": 5,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": null,
+        "interval_hours": 6,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s007",
+    "text": "Take digoxin 0.125 mg orally once daily. Have blood levels checked regularly.",
+    "medications": [
+      {
+        "drug": "digoxin",
+        "dose_value": 0.125,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s008",
+    "text": "Take methotrexate 10 mg orally once weekly on the same day each week.",
+    "medications": [
+      {
+        "drug": "methotrexate",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 0.143,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s009",
+    "text": "Take levothyroxine 50 mcg orally once daily on an empty stomach.",
+    "medications": [
+      {
+        "drug": "levothyroxine",
+        "dose_value": 50,
+        "dose_unit": "mcg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s010",
+    "text": "Take amoxicillin suspension 5 mL orally twice daily for 7 days.",
+    "medications": [
+      {
+        "drug": "amoxicillin",
+        "dose_value": 5,
+        "dose_unit": "mL",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 7
+      }
+    ]
+  },
+  {
+    "id": "s011",
+    "text": "Take ibuprofen 400 mg orally every 8 hours for 5 days.",
+    "medications": [
+      {
+        "drug": "ibuprofen",
+        "dose_value": 400,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 3.0,
+        "duration_days": 5
+      }
+    ]
+  },
+  {
+    "id": "s012",
+    "text": "Take clarithromycin 500 mg orally every 12 hours for 14 days.",
+    "medications": [
+      {
+        "drug": "clarithromycin",
+        "dose_value": 500,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 14
+      }
+    ]
+  },
+  {
+    "id": "s013",
+    "text": "Take penicillin V 250 mg orally four times daily for 10 days.",
+    "medications": [
+      {
+        "drug": "penicillin v",
+        "dose_value": 250,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 4.0,
+        "duration_days": 10
+      }
+    ]
+  },
+  {
+    "id": "s014",
+    "text": "Take prednisone 40 mg orally once daily for 5 days. Take omeprazole 20 mg orally once daily for 30 days.",
+    "medications": [
+      {
+        "drug": "prednisone",
+        "dose_value": 40,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": 5
+      },
+      {
+        "drug": "omeprazole",
+        "dose_value": 20,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": 30
+      }
+    ]
+  },
+  {
+    "id": "s015",
+    "text": "Take atorvastatin 40 mg orally once daily at bedtime. Do not drink grapefruit juice. Schedule a follow-up visit in 6 weeks.",
+    "medications": [
+      {
+        "drug": "atorvastatin",
+        "dose_value": 40,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s016",
+    "text": "Apply hydrocortisone 1% cream topically to the affected area twice daily for 7 days.",
+    "medications": [
+      {
+        "drug": "hydrocortisone",
+        "dose_value": 1,
+        "dose_unit": "%",
+        "route": "topical",
+        "frequency_per_day": 2.0,
+        "duration_days": 7
+      }
+    ]
+  },
+  {
+    "id": "s017",
+    "text": "Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath.",
+    "medications": [
+      {
+        "drug": "albuterol",
+        "dose_value": 2,
+        "dose_unit": "puff",
+        "route": "inhaled",
+        "frequency_per_day": null,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s018",
+    "text": "Take amlodipine 5 mg once daily. Take metoprolol 25 mg twice daily. Take aspirin 81 mg once daily.",
+    "medications": [
+      {
+        "drug": "amlodipine",
+        "dose_value": 5,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "metoprolol",
+        "dose_value": 25,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": null
+      },
+      {
+        "drug": "aspirin",
+        "dose_value": 81,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s019",
+    "text": "Keep your follow-up appointment in 2 weeks. Call 911 if you have chest pain. Rest and avoid strenuous activity.",
+    "medications": []
+  },
+  {
+    "id": "s020",
+    "text": "Change your wound dressing daily. Keep the wound clean and dry. Watch for signs of infection such as redness or swelling.",
+    "medications": []
+  },
+  {
+    "id": "s021",
+    "text": "Receive vancomycin 1000 mg intravenously every 12 hours for 7 days.",
+    "medications": [
+      {
+        "drug": "vancomycin",
+        "dose_value": 1000,
+        "dose_unit": "mg",
+        "route": "intravenous",
+        "frequency_per_day": 2.0,
+        "duration_days": 7
+      }
+    ]
+  },
+  {
+    "id": "s022",
+    "text": "Take morphine 10 mg orally every 4 hours as needed for severe pain. Do not drive or operate machinery.",
+    "medications": [
+      {
+        "drug": "morphine",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": null,
+        "interval_hours": 4,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s023",
+    "text": "Apply ciprofloxacin eye drops 1 to 2 drops in the affected eye every 4 hours while awake for 7 days.",
+    "medications": [
+      {
+        "drug": "ciprofloxacin",
+        "dose_value": 1,
+        "dose_unit": "drop",
+        "route": "ophthalmic",
+        "frequency_per_day": 4.0,
+        "duration_days": 7
+      }
+    ]
+  },
+  {
+    "id": "s024",
+    "text": "Place nitroglycerin 0.4 mg tablet under your tongue as needed for chest pain. May repeat every 5 minutes up to 3 doses.",
+    "medications": [
+      {
+        "drug": "nitroglycerin",
+        "dose_value": 0.4,
+        "dose_unit": "mg",
+        "route": "sublingual",
+        "frequency_per_day": null,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s025",
+    "text": "Take sertraline 50 mg once daily. Take lorazepam 0.5 mg at bedtime as needed for anxiety.",
+    "medications": [
+      {
+        "drug": "sertraline",
+        "dose_value": 50,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "lorazepam",
+        "dose_value": 0.5,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": null,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s026",
+    "text": "Take doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight.",
+    "medications": [
+      {
+        "drug": "doxycycline",
+        "dose_value": 100,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 21
+      }
+    ]
+  },
+  {
+    "id": "s027",
+    "text": "Take furosemide 40 mg orally once daily in the morning.",
+    "medications": [
+      {
+        "drug": "furosemide",
+        "dose_value": 40,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s028",
+    "text": "Apply triamcinolone 0.1% ointment topically twice daily to the rash for 2 weeks.",
+    "medications": [
+      {
+        "drug": "triamcinolone",
+        "dose_value": 0.1,
+        "dose_unit": "%",
+        "route": "topical",
+        "frequency_per_day": 2.0,
+        "duration_days": 14
+      }
+    ]
+  },
+  {
+    "id": "s029",
+    "text": "Take colchicine 0.6 mg orally twice daily for 3 days.",
+    "medications": [
+      {
+        "drug": "colchicine",
+        "dose_value": 0.6,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 3
+      }
+    ]
+  },
+  {
+    "id": "s030",
+    "text": "Take warfarin 2.5 mg orally once daily. Take atorvastatin 20 mg once daily at bedtime. Take amlodipine 10 mg once daily.",
+    "medications": [
+      {
+        "drug": "warfarin",
+        "dose_value": 2.5,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "atorvastatin",
+        "dose_value": 20,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "amlodipine",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s031",
+    "text": "Take azithromycin 250 mg once daily for 5 days.",
+    "medications": [
+      {
+        "drug": "azithromycin",
+        "dose_value": 250,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": 5
+      }
+    ]
+  },
+  {
+    "id": "s032",
+    "text": "Take metformin 1000 mg twice daily with meals. Monitor your blood sugar daily. Keep a log of your readings. Contact your doctor if readings are above 300.",
+    "medications": [
+      {
+        "drug": "metformin",
+        "dose_value": 1000,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s033",
+    "text": "Take alendronate 70 mg orally once weekly on the same day each week. Take with a full glass of water and do not lie down for 30 minutes.",
+    "medications": [
+      {
+        "drug": "alendronate",
+        "dose_value": 70,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 0.143,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s034",
+    "text": "Take gabapentin 300 mg three times daily. May cause dizziness.",
+    "medications": [
+      {
+        "drug": "gabapentin",
+        "dose_value": 300,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 3.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s035",
+    "text": "Apply fentanyl 25 mcg/hour patch every 72 hours.",
+    "medications": [
+      {
+        "drug": "fentanyl",
+        "dose_value": 25,
+        "dose_unit": "mcg",
+        "route": "topical",
+        "frequency_per_day": 0.33,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s036",
+    "text": "Take ranitidine 150 mg orally twice daily for 8 weeks.",
+    "medications": [
+      {
+        "drug": "ranitidine",
+        "dose_value": 150,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 2.0,
+        "duration_days": 56
+      }
+    ]
+  },
+  {
+    "id": "s037",
+    "text": "Take lisinopril 20 mg once daily. Take hydrochlorothiazide 25 mg once daily. Take potassium chloride 20 mEq once daily.",
+    "medications": [
+      {
+        "drug": "lisinopril",
+        "dose_value": 20,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "hydrochlorothiazide",
+        "dose_value": 25,
+        "dose_unit": "mg",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      },
+      {
+        "drug": "potassium chloride",
+        "dose_value": 20,
+        "dose_unit": "mEq",
+        "route": "oral",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s038",
+    "text": "Insert diazepam rectal gel 10 mg rectally as needed for seizures.",
+    "medications": [
+      {
+        "drug": "diazepam",
+        "dose_value": 10,
+        "dose_unit": "mg",
+        "route": "rectal",
+        "frequency_per_day": null,
+        "duration_days": null
+      }
+    ]
+  },
+  {
+    "id": "s039",
+    "text": "Return to the emergency department if you have difficulty breathing, severe chest pain, or high fever above 103\u00b0F. Call your primary care doctor within 48 hours.",
+    "medications": []
+  },
+  {
+    "id": "s040",
+    "text": "Take insulin aspart 6 units subcutaneously before each meal. Take insulin glargine 15 units subcutaneously at bedtime.",
+    "medications": [
+      {
+        "drug": "insulin aspart",
+        "dose_value": 6,
+        "dose_unit": "unit",
+        "route": "subcutaneous",
+        "frequency_per_day": 3.0,
+        "duration_days": null
+      },
+      {
+        "drug": "insulin glargine",
+        "dose_value": 15,
+        "dose_unit": "unit",
+        "route": "subcutaneous",
+        "frequency_per_day": 1.0,
+        "duration_days": null
+      }
+    ]
+  }
+]

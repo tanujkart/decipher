@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "\u0110\u1eb7t nitroglycerin 0.4 mg tablet under your tongue as needed for chest pain. May repeat every 5 minutes up to 3 doses.",
+  "response": "{\"medications\": [{\"drug\": \"nitroglycerin\", \"dose_value\": 0.4, \"dose_unit\": \"mg\", \"route\": \"sublingual\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

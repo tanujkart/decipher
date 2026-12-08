@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "U\u1ed1ng insulin aspart 6 units subcutaneously before each meal. U\u1ed1ng insulin glargine 15 units subcutaneously at bedtime.",
+  "response": "{\"medications\": [{\"drug\": \"insulin aspart\", \"dose_value\": 6, \"dose_unit\": \"unit\", \"route\": \"subcutaneous\", \"frequency_per_day\": 3.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"insulin glargine\", \"dose_value\": 15, \"dose_unit\": \"unit\", \"route\": \"subcutaneous\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+}

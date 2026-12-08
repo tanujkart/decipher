@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take penicillin V 250 mg orally four times daily for 10 days.",
+  "response": "Tome penicillin V 250 mg orally four times daily for 10 days."
+}
