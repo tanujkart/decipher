@@ -70,3 +70,11 @@ class ReplayProvider(LLMProvider):
             )
         raw = cached["response"]
         return parse_extraction_response(raw, text)
+
+    def simplify_text(self, text: str, target_language: str) -> str:
+        key = _cache_key("simplify_text", target_language, text)
+        cached = _load_cache(key)
+        if cached is None:
+            # Fallback: return the text as-is — simplification is best-effort in replay mode
+            return text
+        return cached["response"]

@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "es",
   "input_preview": "Tome clarithromycin 500 mg orally every 12 hours for 14 days.",
-  "response": "{\"medications\": [{\"drug\": \"clarithromycin\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 14, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"clarithromycin\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 14, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

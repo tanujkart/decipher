@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Apply ciprofloxacin eye drops 1 to 2 drops in the affected eye every 4 hours while awake for 7 days.",
-  "response": "{\"medications\": [{\"drug\": \"ciprofloxacin\", \"dose_value\": 1, \"dose_unit\": \"drop\", \"route\": \"ophthalmic\", \"frequency_per_day\": 4.0, \"interval_hours\": null, \"duration_days\": 7, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"ciprofloxacin\", \"dose_value\": 1, \"dose_unit\": \"drop\", \"route\": \"ophthalmic\", \"frequency_per_day\": 4.0, \"interval_hours\": null, \"duration_days\": 7, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

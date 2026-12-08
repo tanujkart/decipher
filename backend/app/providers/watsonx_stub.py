@@ -34,3 +34,9 @@ class WatsonxStubProvider(LLMProvider):
             "watsonx.ai provider stub: extract_medications() not implemented. "
             "Use ANTHROPIC or REPLAY provider instead."
         )
+
+    def simplify_text(self, text: str, target_language: str) -> str:
+        raise NotImplementedError(
+            "watsonx.ai provider stub: simplify_text() not implemented. "
+            "Use ANTHROPIC or REPLAY provider instead."
+        )

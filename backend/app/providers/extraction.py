@@ -1,21 +1,22 @@
 """
 Extraction schema validation and JSON parsing with retry logic.
+Handles the extended schema: medications, appointments, warnings.
 """
 from __future__ import annotations
 import json
 import re
 from typing import Optional
 from pydantic import ValidationError
-from backend.app.models.schemas import MedicationExtraction, ExtractionResult
+from backend.app.models.schemas import (
+    MedicationExtraction, ExtractionResult, Appointment, Warning
+)
 
 
 def _extract_json_block(text: str) -> Optional[str]:
     """Find and extract a JSON object or array from a string."""
-    # Try to find ```json ... ``` fenced block first
     fenced = re.search(r'```json\s*([\s\S]+?)\s*```', text, re.IGNORECASE)
     if fenced:
         return fenced.group(1)
-    # Try bare JSON object/array
     text = text.strip()
     for start_char, end_char in [('{', '}'), ('[', ']')]:
         start = text.find(start_char)
@@ -53,9 +54,13 @@ def parse_extraction_response(raw_response: str, source_text: str) -> Extraction
     if isinstance(data, dict):
         meds_data = data.get("medications", data.get("drugs", []))
         if not isinstance(meds_data, list):
-            meds_data = [data]  # single medication object
+            meds_data = [data]
+        appts_data = data.get("appointments", [])
+        warnings_data = data.get("warnings", [])
     elif isinstance(data, list):
         meds_data = data
+        appts_data = []
+        warnings_data = []
     else:
         return ExtractionResult(
             medications=[],
@@ -68,13 +73,11 @@ def parse_extraction_response(raw_response: str, source_text: str) -> Extraction
     for med_data in meds_data:
         if not isinstance(med_data, dict):
             continue
-        # Normalize field names
         normalized = _normalize_med_fields(med_data)
         try:
             med = MedicationExtraction(**normalized)
             medications.append(med)
         except (ValidationError, TypeError):
-            # Skip malformed individual entries but continue
             pass
 
     if not medications and meds_data:
@@ -85,8 +88,33 @@ def parse_extraction_response(raw_response: str, source_text: str) -> Extraction
             failure_reason="All medication entries failed validation",
         )
 
+    appointments: list[Appointment] = []
+    for appt in appts_data:
+        if isinstance(appt, dict):
+            try:
+                appointments.append(Appointment(**{
+                    k: v for k, v in appt.items()
+                    if k in ("description", "when", "location", "source_line")
+                }))
+            except (ValidationError, TypeError):
+                pass
+
+    warnings: list[Warning] = []
+    for w in warnings_data:
+        if isinstance(w, dict):
+            try:
+                warnings.append(Warning(**{
+                    k: v for k, v in w.items()
+                    if k in ("text", "category", "source_line")
+                }))
+            except (ValidationError, TypeError):
+                if "text" in w:
+                    warnings.append(Warning(text=str(w["text"])))
+
     return ExtractionResult(
         medications=medications,
+        appointments=appointments,
+        warnings=warnings,
         raw_text=source_text,
         extraction_failed=False,
     )
@@ -95,7 +123,6 @@ def parse_extraction_response(raw_response: str, source_text: str) -> Extraction
 def _normalize_med_fields(data: dict) -> dict:
     """Normalize various field name variants from the LLM."""
     result = dict(data)
-    # Map common variants
     aliases = {
         "medication": "drug",
         "medicine": "drug",
@@ -112,6 +139,10 @@ def _normalize_med_fields(data: dict) -> dict:
         "days": "duration_days",
         "instructions": "special_instructions",
         "notes": "special_instructions",
+        "take_with_food": "with_food",
+        "food": "with_food",
+        "source": "source_line",
+        "line": "source_line",
     }
     for alias, canonical in aliases.items():
         if alias in result and canonical not in result:
@@ -122,7 +153,20 @@ def _normalize_med_fields(data: dict) -> dict:
     if "frequency_per_day" in result and isinstance(result["frequency_per_day"], str):
         result["frequency_per_day"] = frequency_to_per_day(result["frequency_per_day"])
 
-    # Ensure confidence has a value
+    # Coerce with_food to bool or None
+    if "with_food" in result:
+        wf = result["with_food"]
+        if isinstance(wf, bool):
+            pass
+        elif isinstance(wf, str):
+            wf_lower = wf.lower()
+            if wf_lower in ("true", "yes", "with food", "with meals"):
+                result["with_food"] = True
+            elif wf_lower in ("false", "no", "without food", "empty stomach"):
+                result["with_food"] = False
+            else:
+                result["with_food"] = None
+
     if "confidence" not in result:
         result["confidence"] = 0.9
 

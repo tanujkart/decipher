@@ -14,6 +14,8 @@ from backend.app.core.database import Base, engine
 
 @pytest.fixture(autouse=True)
 def setup_db():
+    # Drop first to handle schema changes between runs (stale .db file)
+    Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)

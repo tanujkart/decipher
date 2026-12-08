@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Apply fentanyl 25 mcg/hour patch every 72 hours.",
-  "response": "{\"medications\": [{\"drug\": \"fentanyl\", \"dose_value\": 25, \"dose_unit\": \"mcg\", \"route\": \"topical\", \"frequency_per_day\": 0.33, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"fentanyl\", \"dose_value\": 25, \"dose_unit\": \"mcg\", \"route\": \"topical\", \"frequency_per_day\": 0.33, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

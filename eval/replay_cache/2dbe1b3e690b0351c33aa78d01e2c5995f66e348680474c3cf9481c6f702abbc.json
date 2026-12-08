@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Take insulin glargine 20 units subcutaneously at bedtime. Take oxycodone 5 mg orally every 6 hours as needed for pain. Do not drive while taking oxycodone.",
-  "response": "{\"medications\": [{\"drug\": \"insulin glargine\", \"dose_value\": 20, \"dose_unit\": \"unit\", \"route\": \"subcutaneous\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"At bedtime\"], \"confidence\": 0.97}, {\"drug\": \"oxycodone\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": null, \"interval_hours\": 6, \"duration_days\": null, \"special_instructions\": [\"As needed for pain\", \"Do not drive\"], \"confidence\": 0.97}]}"
+  "response": "{\"medications\": [{\"drug\": \"insulin glargine\", \"dose_value\": 20, \"dose_unit\": \"unit\", \"route\": \"subcutaneous\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"At bedtime\"], \"confidence\": 0.97}, {\"drug\": \"oxycodone\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": null, \"interval_hours\": 6, \"duration_days\": null, \"special_instructions\": [\"As needed for pain\", \"Do not drive\"], \"confidence\": 0.97}], \"appointments\": [], \"warnings\": []}"
 }

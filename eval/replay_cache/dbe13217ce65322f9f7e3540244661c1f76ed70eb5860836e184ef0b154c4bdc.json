@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Take sertraline 50 mg once daily. Take lorazepam 0.5 mg at bedtime as needed for anxiety.",
-  "response": "{\"medications\": [{\"drug\": \"sertraline\", \"dose_value\": 50, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"lorazepam\", \"dose_value\": 0.5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"sertraline\", \"dose_value\": 50, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"lorazepam\", \"dose_value\": 0.5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

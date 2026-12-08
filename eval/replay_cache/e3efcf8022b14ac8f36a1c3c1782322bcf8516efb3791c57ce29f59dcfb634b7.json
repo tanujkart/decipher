@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Take warfarin 5 mg by mouth once daily. Monitor INR weekly. Avoid green leafy vegetables.",
-  "response": "{\"medications\": [{\"drug\": \"warfarin\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"Monitor INR weekly\", \"Avoid green leafy vegetables\"], \"confidence\": 0.98}]}"
+  "response": "{\"medications\": [{\"drug\": \"warfarin\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"with_food\": null, \"special_instructions\": [\"Monitor INR weekly\"], \"source_line\": \"Take warfarin 5 mg by mouth once daily.\", \"confidence\": 0.98}], \"appointments\": [{\"description\": \"INR blood test check\", \"when\": \"weekly\", \"location\": null, \"source_line\": \"Monitor INR weekly.\"}], \"warnings\": [{\"text\": \"Avoid green leafy vegetables \\u2014 they can interfere with warfarin.\", \"category\": \"restriction\", \"source_line\": \"Avoid green leafy vegetables.\"}]}"
 }

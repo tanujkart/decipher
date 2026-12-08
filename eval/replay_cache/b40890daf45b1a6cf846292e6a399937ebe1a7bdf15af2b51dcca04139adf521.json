@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "vi",
   "input_preview": "U\u1ed1ng colchicine 0.6 mg orally twice daily for 3 days.",
-  "response": "{\"medications\": [{\"drug\": \"colchicine\", \"dose_value\": 0.6, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 3, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"colchicine\", \"dose_value\": 0.6, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": 3, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

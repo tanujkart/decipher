@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "es",
   "input_preview": "Keep your follow-up appointment in 2 weeks. Call 911 if you have chest pain. Rest and avoid strenuous activity.",
-  "response": "{\"medications\": []}"
+  "response": "{\"medications\": [], \"appointments\": [], \"warnings\": []}"
 }

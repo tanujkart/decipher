@@ -24,11 +24,13 @@ class Submission(Base):
     created_at = Column(DateTime, default=utcnow, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow, nullable=False)
     source_text = Column(Text, nullable=False)
+    source_hash = Column(String(64), nullable=True)   # SHA-256 of source_text, for audit
     target_language = Column(String(10), nullable=False)
     translated_text = Column(Text, nullable=True)
     status = Column(String(32), default="PENDING", nullable=False)
     # PENDING | PROCESSING | REVIEW_REQUIRED | FINAL
     pct_needs_review = Column(Float, nullable=True)
+    patient_options_json = Column(Text, nullable=True)  # JSON: {"large_text": bool, "audio_first": bool}
 
     segments = relationship("Segment", back_populates="submission", cascade="all, delete-orphan")
     audit_entries = relationship("AuditEntry", back_populates="submission")
@@ -46,11 +48,21 @@ class Segment(Base):
     source_text = Column(Text, nullable=False)         # English sentence/paragraph
     translated_text = Column(Text, nullable=True)       # target language
     back_translated_text = Column(Text, nullable=True)  # back to English
+    simplified_text = Column(Text, nullable=True)       # simplified target-language version (~5th grade)
+    readability_grade = Column(Float, nullable=True)    # Flesch-Kincaid grade level
 
     # Extracted medication data (JSON strings)
     source_medications_json = Column(Text, nullable=True)
     translated_medications_json = Column(Text, nullable=True)
     back_translated_medications_json = Column(Text, nullable=True)
+
+    # Structured extraction output (JSON strings)
+    appointments_json = Column(Text, nullable=True)     # list of Appointment objects
+    warnings_json = Column(Text, nullable=True)         # list of Warning objects
+
+    # Pipeline outputs
+    schedule_json = Column(Text, nullable=True)         # DailySchedule object
+    step_cards_json = Column(Text, nullable=True)       # list of StepCard objects
 
     # Comparison results
     mismatches_json = Column(Text, nullable=True)       # list of mismatch objects

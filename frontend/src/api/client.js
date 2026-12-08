@@ -1,10 +1,14 @@
 const BASE = ''  // uses Vite proxy
 
-export async function createSubmission(sourceText, targetLanguage) {
+export async function createSubmission(sourceText, targetLanguage, patientOptions = {}) {
   const r = await fetch(`${BASE}/submissions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ source_text: sourceText, target_language: targetLanguage }),
+    body: JSON.stringify({
+      source_text: sourceText,
+      target_language: targetLanguage,
+      patient_options: { large_text: false, audio_first: false, ...patientOptions },
+    }),
   })
   if (!r.ok) {
     const err = await r.json().catch(() => ({ detail: r.statusText }))

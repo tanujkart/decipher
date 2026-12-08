@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "en",
   "input_preview": "Take alendronate 70 mg orally once weekly on the same day each week. Take with a full glass of water and do not lie down for 30 minutes.",
-  "response": "{\"medications\": [{\"drug\": \"alendronate\", \"dose_value\": 70, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 0.143, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"alendronate\", \"dose_value\": 70, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 0.143, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

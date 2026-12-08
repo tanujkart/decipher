@@ -4,6 +4,7 @@ POST /submissions — submit text for translation and analysis
 GET /submissions/{id} — get submission with segments
 """
 from __future__ import annotations
+import hashlib
 import json
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -32,11 +33,17 @@ def _segment_to_response(seg: Segment) -> SegmentResponse:
         source_text=seg.source_text,
         translated_text=seg.translated_text,
         back_translated_text=seg.back_translated_text,
+        simplified_text=seg.simplified_text,
+        readability_grade=seg.readability_grade,
         mismatches=mismatches,
         risk_tier=seg.risk_tier,
         review_status=seg.review_status,
         reviewer_note=seg.reviewer_note,
         edited_translation=seg.edited_translation,
+        appointments_json=seg.appointments_json,
+        warnings_json=seg.warnings_json,
+        schedule_json=seg.schedule_json,
+        step_cards_json=seg.step_cards_json,
     )
 
 
@@ -50,9 +57,13 @@ def create_submission(body: SubmissionCreate, db: Session = Depends(get_db)):
     if not body.source_text.strip():
         raise HTTPException(status_code=422, detail="source_text cannot be empty")
 
+    source_hash = hashlib.sha256(body.source_text.encode()).hexdigest()
+
     submission = Submission(
         source_text=body.source_text,
+        source_hash=source_hash,
         target_language=body.target_language,
+        patient_options_json=json.dumps(body.patient_options.model_dump()),
     )
     db.add(submission)
     db.commit()
@@ -63,7 +74,12 @@ def create_submission(body: SubmissionCreate, db: Session = Depends(get_db)):
         actor="system",
         event_type="SUBMISSION_CREATED",
         submission_id=submission.id,
-        after={"source_text_preview": body.source_text[:200], "target_language": body.target_language},
+        after={
+            "source_hash": source_hash,
+            "source_text_preview": body.source_text[:200],
+            "target_language": body.target_language,
+            "patient_options": body.patient_options.model_dump(),
+        },
     )
 
     provider = get_provider()

@@ -3,5 +3,5 @@
   "method": "extract_medications",
   "lang_pair": "es",
   "input_preview": "Tome metformin 1000 mg twice daily with meals. Monitor your blood sugar daily. Keep a log of your readings. Contact your doctor if readings are above 300.",
-  "response": "{\"medications\": [{\"drug\": \"metformin\", \"dose_value\": 1000, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}]}"
+  "response": "{\"medications\": [{\"drug\": \"metformin\", \"dose_value\": 1000, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
 }

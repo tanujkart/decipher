@@ -23,7 +23,16 @@ class LLMProvider(ABC):
     @abstractmethod
     def extract_medications(self, text: str, language: str = "en") -> ExtractionResult:
         """
-        Extract structured medication data from text.
-        Returns ExtractionResult with a list of MedicationExtraction objects.
+        Extract structured medication data, appointments, and warnings from text.
+        Returns ExtractionResult with medications, appointments, and warnings lists.
+        Each item links back to its source_line in the original text.
+        """
+        ...
+
+    @abstractmethod
+    def simplify_text(self, text: str, target_language: str) -> str:
+        """
+        Return a simplified (~5th-grade reading level) version of text in target_language.
+        The LLM is only responsible for simplification — readability scoring is done in code.
         """
         ...
