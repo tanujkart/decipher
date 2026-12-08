@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "U\u1ed1ng metformin 500 mg hai l\u1ea7n m\u1ed7i ng\u00e0y c\u00f9ng b\u1eefa \u0103n trong 30 ng\u00e0y. U\u1ed1ng lisinopril 10 mg m\u1ed9t l\u1ea7n m\u1ed7i ng\u00e0y \u0111\u1ec3 ki\u1ec3m so\u00e1t huy\u1ebft \u00e1p.",
+  "response": "{\"medications\": [{\"drug\": \"metformin\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2, \"interval_hours\": null, \"duration_days\": 30, \"special_instructions\": [\"D\\u00f9ng c\\u00f9ng b\\u1eefa \\u0103n\"], \"confidence\": 0.97}, {\"drug\": \"lisinopril\", \"dose_value\": 10, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"Ki\\u1ec3m so\\u00e1t huy\\u1ebft \\u00e1p\"], \"confidence\": 0.97}]}"
+}

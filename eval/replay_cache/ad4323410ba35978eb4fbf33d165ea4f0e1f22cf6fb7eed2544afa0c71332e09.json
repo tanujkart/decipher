@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome metformina 500 mg dos veces al d\u00eda con las comidas durante 30 d\u00edas. Tome lisinopril 10 mg una vez al d\u00eda para la presi\u00f3n arterial.",
+  "response": "{\"medications\": [{\"drug\": \"metformina\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 2, \"interval_hours\": null, \"duration_days\": 30, \"special_instructions\": [\"Tomar con las comidas\"], \"confidence\": 0.97}, {\"drug\": \"lisinopril\", \"dose_value\": 10, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"Para la presi\\u00f3n arterial\"], \"confidence\": 0.97}]}"
+}

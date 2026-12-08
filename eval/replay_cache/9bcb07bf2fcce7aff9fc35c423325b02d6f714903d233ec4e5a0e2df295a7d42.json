@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome warfarina 5 mg por v\u00eda oral una vez al d\u00eda. Controle el INR semanalmente. Evite las verduras de hoja verde.",
+  "response": "{\"medications\": [{\"drug\": \"warfarina\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"Controle el INR semanalmente\", \"Evite las verduras de hoja verde\"], \"confidence\": 0.97}]}"
+}

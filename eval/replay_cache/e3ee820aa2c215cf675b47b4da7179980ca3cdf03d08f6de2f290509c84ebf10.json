@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "en",
+  "input_preview": "Take warfarin 5 mg orally once daily. Monitor INR weekly. Avoid green leafy vegetables.",
+  "response": "{\"medications\": [{\"drug\": \"warfarin\", \"dose_value\": 5, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [\"Monitor INR weekly\", \"Avoid green leafy vegetables\"], \"confidence\": 0.97}]}"
+}

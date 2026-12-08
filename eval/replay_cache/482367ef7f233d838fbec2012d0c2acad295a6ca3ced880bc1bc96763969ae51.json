@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome warfarina 5 mg por v\u00eda oral una vez al d\u00eda. Controle el INR semanalmente. Evite las verduras de hoja verde.",
+  "response": "Take warfarin 5 mg orally once a day. Monitor INR weekly. Avoid green leafy vegetables."
+}

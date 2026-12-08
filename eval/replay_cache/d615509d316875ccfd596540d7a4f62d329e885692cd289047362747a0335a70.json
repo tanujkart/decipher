@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Ti\u00eam insulin glargine 20 \u0111\u01a1n v\u1ecb d\u01b0\u1edbi da tr\u01b0\u1edbc khi \u0111i ng\u1ee7. U\u1ed1ng oxycodone 5 mg b\u1eb1ng \u0111\u01b0\u1eddng u\u1ed1ng m\u1ed7i 6 gi\u1edd khi c\u1ea7n thi\u1ebft \u0111\u1ec3 gi\u1ea3m \u0111au. Kh\u00f4ng l\u00e1i xe khi \u0111ang d\u00f9ng oxycodone.",
+  "response": "Take insulin glargine 20 units subcutaneously at bedtime. Take oxycodone 5 mg orally every 6 hours as needed for pain. Do not drive while taking oxycodone."
+}

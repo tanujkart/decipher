@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "translate",
+  "lang_pair": "en-es",
+  "input_preview": "Take insulin glargine 20 units subcutaneously at bedtime. Take oxycodone 5 mg by mouth every 6 hours as needed for pain. Do not drive while taking oxycodone.",
+  "response": "Tome insulina glargina 20 unidades por v\u00eda subcut\u00e1nea a la hora de acostarse. Tome oxicodona 5 mg por v\u00eda oral cada 6 horas seg\u00fan sea necesario para el dolor. No conduzca mientras tome oxicodona."
+}
