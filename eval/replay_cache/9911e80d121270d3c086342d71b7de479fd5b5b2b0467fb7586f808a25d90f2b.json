@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome ibuprofeno 400 mg por vía oral cada 8 horas durante 5 días.",
+  "response": "{\"medications\": [{\"drug\": \"ibuprofen\", \"dose_value\": 400, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 3.0, \"interval_hours\": null, \"duration_days\": 5, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="1200" height="800"><rect width="600" height="400" fill="#f7f5f0"/>
+<g transform="translate(70 50) rotate(-3)">
+<rect width="210" height="290" rx="16" fill="#fff" stroke="#e4e0d6" stroke-width="2"/>
+<defs><clipPath id="c1"><rect width="210" height="130" rx="16"/></clipPath><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcbf5"/><stop offset="1" stop-color="#fde9b5"/></linearGradient></defs>
+<g clip-path="url(#c1)"><rect width="210" height="130" fill="url(#sky)"/><circle cx="170" cy="32" r="15" fill="#ffd23f"/><rect y="96" width="210" height="34" fill="#d9b88f"/><circle cx="80" cy="86" r="17" fill="#f6bf98" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/><line x1="69.8" y1="86" x2="90.2" y2="86" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>
+<path d="M118 92 h50 a25 18 0 0 1 -50 0z" fill="#fff" stroke="rgba(0,0,0,.2)" stroke-width="1.5"/></g>
+<circle cx="26" cy="26" r="15" fill="#1d2420"/><text x="26" y="32" text-anchor="middle" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="16" font-weight="800" fill="#fff">1</text>
+<rect x="18" y="150" width="140" height="13" rx="6" fill="#1d2420"/><rect x="18" y="178" width="170" height="8" rx="4" fill="#b8c2bc"/><rect x="18" y="194" width="130" height="8" rx="4" fill="#b8c2bc"/>
+<rect x="18" y="226" width="110" height="34" rx="17" fill="#e7f2ea" stroke="#b9d9c4" stroke-width="2"/><path d="M34 237 h6 l8 -6 v22 l-8 -6 h-6z" fill="#1f5c39"/><rect x="58" y="240" width="56" height="8" rx="4" fill="#1f5c39" opacity=".6"/>
+</g>
+<g transform="translate(320 50) rotate(3)">
+<rect width="210" height="290" rx="16" fill="#fff" stroke="#e4e0d6" stroke-width="2"/>
+<defs><clipPath id="c2"><rect width="210" height="130" rx="16"/></clipPath></defs>
+<g clip-path="url(#c2)"><rect width="210" height="130" fill="#fbe6e3"/></g>
+<path d="M105 38 C 75 50, 72 95, 98 104 C 128 98, 138 58, 105 38z" fill="#4f9a3e"/><path d="M103 44 C 100 70, 100 88, 98 104" stroke="#2d6b25" stroke-width="2.5" fill="none"/>
+<circle cx="105" cy="70" r="44" fill="none" stroke="#c0352b" stroke-width="8"/><line x1="74" y1="39" x2="136" y2="101" stroke="#c0352b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="26" cy="26" r="15" fill="#1d2420"/><text x="26" y="32" text-anchor="middle" font-family="-apple-system, Helvetica Neue, sans-serif" font-size="16" font-weight="800" fill="#fff">2</text>
+<rect x="18" y="150" width="120" height="13" rx="6" fill="#1d2420"/><rect x="18" y="178" width="170" height="8" rx="4" fill="#b8c2bc"/><rect x="18" y="194" width="150" height="8" rx="4" fill="#b8c2bc"/>
+<rect x="18" y="226" width="110" height="34" rx="17" fill="#e7f2ea" stroke="#b9d9c4" stroke-width="2"/><path d="M34 237 h6 l8 -6 v22 l-8 -6 h-6z" fill="#1f5c39"/><rect x="58" y="240" width="56" height="8" rx="4" fill="#1f5c39" opacity=".6"/>
+</g>
+</svg>

@@ -2,6 +2,6 @@
   "fixture": true,
   "method": "back_translate",
   "lang_pair": "es-en",
-  "input_preview": "Tome metformina 500 mg dos veces al d\u00eda con las comidas durante 30 d\u00edas. Tome lisinopril 10 mg una vez al d\u00eda para la presi\u00f3n arterial.",
+  "input_preview": "Tome metformina 500 mg dos veces al día con las comidas durante 30 días. Tome lisinopril 10 mg una vez al día para la presión arterial.",
   "response": "Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure."
 }

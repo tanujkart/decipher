@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống prednisone 40 mg bằng đường uống một lần mỗi ngày trong 5 ngày. Uống omeprazole 20 mg bằng đường uống một lần mỗi ngày trong 30 ngày.",
+  "response": "Take prednisone 40 mg orally once daily for 5 days. Take omeprazole 20 mg orally once daily for 30 days."
+}

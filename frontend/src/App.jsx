@@ -1,62 +1,40 @@
-import { useState } from 'react'
-import SubmitPage from './pages/SubmitPage'
-import ResultPage from './pages/ResultPage'
-import QueuePage from './pages/QueuePage'
+import { useEffect, useState } from 'react'
+import PastePage from './pages/SubmitPage'
+import GuidePage from './pages/ResultPage'
+import ReviewPage from './pages/QueuePage'
 import AuditPage from './pages/AuditPage'
 import EvalPage from './pages/EvalPage'
+import { parseHash } from './lib/util'
+import Logo from './components/Logo'
 
-const BANNER = 'Prototype for demonstration. Not clinically validated. Not for patient care.'
-
-const TABS = [
-  { id: 'submit', label: 'Submit' },
-  { id: 'result', label: 'Result' },
-  { id: 'queue', label: 'Review Queue' },
-  { id: 'audit', label: 'Audit Log' },
-  { id: 'eval', label: 'Eval Dashboard' },
-]
+function useRoute() {
+  const [route, setRoute] = useState(parseHash())
+  useEffect(() => {
+    const fn = () => { setRoute(parseHash()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', fn)
+    return () => window.removeEventListener('hashchange', fn)
+  }, [])
+  return route
+}
 
 export default function App() {
-  const [tab, setTab] = useState('submit')
-  const [lastSubmission, setLastSubmission] = useState(null)
-
-  function handleResult(submission) {
-    setLastSubmission(submission)
-    setTab('result')
-  }
+  const { parts, query } = useRoute()
+  const [section, id] = parts
+  const staff = ['review', 'audit', 'eval'].includes(section)
 
   return (
-    <div>
-      <div className="banner" role="alert" aria-live="polite">
-        ⚕ {BANNER}
-      </div>
-      <header style={{ padding: '12px 24px 0', display: 'flex', alignItems: 'baseline', gap: 16 }}>
-        <h1 style={{ fontSize: 20, fontWeight: 800, letterSpacing: '-0.02em' }}>
-          <span style={{ color: 'var(--accent)' }}>de</span>cipher
-        </h1>
-        <span style={{ fontSize: 12, color: 'var(--muted)' }}>Medication Translation Safety</span>
+    <>
+      <div className="banner" role="note">Prototype · Not for patient care</div>
+      <header className="top">
+        <a className="brand" href="#/new"><Logo /> <span>de<b>cipher</b></span></a>
       </header>
-      <nav className="nav" role="navigation" aria-label="Main navigation">
-        {TABS.map(t => (
-          <button
-            key={t.id}
-            className={tab === t.id ? 'active' : ''}
-            onClick={() => setTab(t.id)}
-            aria-current={tab === t.id ? 'page' : undefined}
-          >
-            {t.label}
-          </button>
-        ))}
-      </nav>
-      <main>
-        {tab === 'submit' && <SubmitPage onResult={handleResult} />}
-        {tab === 'result' && <ResultPage submissionId={lastSubmission?.id} />}
-        {tab === 'queue' && <QueuePage />}
-        {tab === 'audit' && <AuditPage />}
-        {tab === 'eval' && <EvalPage />}
+      <main className={staff ? 'staff' : ''}>
+        {(section === 'new' || !section) && <PastePage />}
+        {(section === 'guide' || section === 'plan') && <GuidePage submissionId={id} english={query.get('lang') === 'en'} alerts={(query.get('alerts') || '').split(',').filter(Boolean)} />}
+        {section === 'review' && <ReviewPage selectedId={id} />}
+        {section === 'audit' && <AuditPage submissionFilter={query.get('sub')} />}
+        {section === 'eval' && <EvalPage />}
       </main>
-      <footer style={{ textAlign: 'center', padding: '24px 20px', fontSize: 12, color: 'var(--muted)', borderTop: '1px solid var(--border)', marginTop: 32 }}>
-        Made with IBM Bob &mdash; Synthetic data only. Not for clinical use.
-      </footer>
-    </div>
+    </>
   )
 }

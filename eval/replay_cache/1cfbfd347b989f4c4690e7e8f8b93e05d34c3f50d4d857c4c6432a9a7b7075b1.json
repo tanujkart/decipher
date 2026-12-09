@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome gabapentina 300 mg tres veces al día. Puede causar mareos.",
+  "response": "Take gabapentin 300 mg three times daily. May cause dizziness."
+}

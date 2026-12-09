@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống gabapentin 300 mg ba lần mỗi ngày. Thuốc có thể gây chóng mặt.",
+  "response": "Take gabapentin 300 mg three times daily. May cause dizziness."
+}

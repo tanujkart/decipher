@@ -1,0 +1,8 @@
+.venv
+**/node_modules
+frontend/dist
+submission materials
+test_decipher.db
+.pytest_cache
+**/__pycache__
+.env

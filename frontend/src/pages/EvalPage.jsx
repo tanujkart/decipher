@@ -10,10 +10,9 @@ function DetectionBar({ rate, label, baseline }) {
         <span style={{ fontWeight: 600 }}>{label}</span>
         <span style={{ color: 'var(--muted)', fontSize: 12 }}>Baseline: {basePct}%</span>
       </div>
-      <div className="progress-bar">
-        <div
-          className="progress-fill"
-          style={{ width: `${pct}%`, background: pct >= 80 ? 'var(--success)' : pct >= 50 ? '#d97706' : 'var(--danger)' }}
+      <div className="bar">
+        <span
+          style={{ width: `${pct}%`, background: pct >= 80 ? 'var(--green)' : pct >= 50 ? '#d97706' : 'var(--red)' }}
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
@@ -22,7 +21,7 @@ function DetectionBar({ rate, label, baseline }) {
         />
       </div>
       <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
-        <span style={{ fontWeight: 700, color: pct >= 80 ? 'var(--success)' : 'var(--danger)' }}>{pct}%</span> detection rate
+        <span style={{ fontWeight: 700, color: pct >= 80 ? 'var(--green)' : 'var(--red)' }}>{pct}%</span> detection rate
       </div>
     </div>
   )
@@ -47,15 +46,15 @@ export default function EvalPage() {
   }, [])
 
   if (error) return (
-    <div className="page">
-      <h1 className="page-title">Evaluation Dashboard</h1>
-      <div className="error-box" role="alert">
+    <div className="page page-narrow">
+      <h1 className="title">Evaluation</h1>
+      <div className="callout callout-amber" role="alert">
         {error}<br />
         <small>To generate results, run: <code>python -m eval.run --provider replay</code></small>
       </div>
     </div>
   )
-  if (!data) return <div className="page"><span className="spinner" /> Loading eval results...</div>
+  if (!data) return <div className="loading"><span className="spinner" /> Loading eval results…</div>
 
   const detection = data.detection_by_error_type || {}
   const baseline = data.baseline_comparison?.baseline_detection_by_error || {}
@@ -65,32 +64,33 @@ export default function EvalPage() {
   const baselineFP = Math.round((data.baseline_comparison?.baseline_false_positive_rate || 0) * 100)
 
   return (
-    <div className="page">
-      <h1 className="page-title">Evaluation Dashboard</h1>
-      <p style={{ color: 'var(--muted)', marginBottom: 20, fontSize: 13 }}>
+    <div className="page page-narrow">
+      <div className="eyebrow">Safety evaluation</div>
+      <h1 className="title">How often does decipher catch translation errors?</h1>
+      <p className="muted" style={{ marginBottom: 24, fontSize: 14 }}>
         Provider: <strong>{data.provider}</strong> · Dataset: <strong>{data.dataset_size}</strong> samples · Run: {data.generated_at?.slice(0, 16).replace('T', ' ')} UTC
       </p>
 
-      <div className="stat-grid">
-        <div className="stat-card">
-          <div className="value">{overallPct}%</div>
-          <div className="label">Overall Detection</div>
+      <div className="stats" style={{ marginBottom: 22 }}>
+        <div className="stat">
+          <div className="v">{overallPct}%</div>
+          <div className="k">Overall Detection</div>
         </div>
-        <div className="stat-card">
-          <div className="value" style={{ color: fpPct === 0 ? 'var(--success)' : 'var(--danger)' }}>{fpPct}%</div>
-          <div className="label">False Positive Rate</div>
+        <div className="stat">
+          <div className="v" style={{ color: fpPct === 0 ? 'var(--green)' : 'var(--red)' }}>{fpPct}%</div>
+          <div className="k">False Positive Rate</div>
         </div>
-        <div className="stat-card">
-          <div className="value">{data.avg_pct_needs_review ?? '—'}%</div>
-          <div className="label">Avg Sent to Review</div>
+        <div className="stat">
+          <div className="v">{data.avg_pct_needs_review ?? '—'}%</div>
+          <div className="k">Avg Sent to Review</div>
         </div>
-        <div className="stat-card">
-          <div className="value">{baselineOverall}%</div>
-          <div className="label">Baseline Detection</div>
+        <div className="stat">
+          <div className="v">{baselineOverall}%</div>
+          <div className="k">Baseline Detection</div>
         </div>
       </div>
 
-      <div className="card">
+      <div className="panel panel-pad" style={{ marginBottom: 22 }}>
         <h2 style={{ fontSize: 16, marginBottom: 20 }}>Detection Rate by Error Type</h2>
         {Object.entries(detection).map(([et, stats]) => (
           <DetectionBar
@@ -102,14 +102,14 @@ export default function EvalPage() {
         ))}
       </div>
 
-      <div className="card">
+      <div className="panel panel-pad" style={{ marginBottom: 22 }}>
         <h2 style={{ fontSize: 16, marginBottom: 12 }}>Baseline Comparison</h2>
         <p style={{ fontSize: 14, color: 'var(--muted)' }}>
           {data.baseline_comparison?.description}
         </p>
         <div style={{ marginTop: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
           <div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--accent)' }}>{overallPct}%</div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: 'var(--green)' }}>{overallPct}%</div>
             <div style={{ fontSize: 12, color: 'var(--muted)' }}>Decipher detection rate</div>
           </div>
           <div>

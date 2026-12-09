@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống amoxicillin 500 mg bằng đường uống ba lần mỗi ngày trong 10 ngày.",
+  "response": "Take amoxicillin 500 mg by mouth three times daily for 10 days."
+}

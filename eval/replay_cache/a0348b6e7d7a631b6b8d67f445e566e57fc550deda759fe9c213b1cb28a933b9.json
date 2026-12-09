@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Hít albuterol 2 nhát xịt mỗi 4 đến 6 giờ khi cần thiết nếu bị khó thở.",
+  "response": "Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath."
+}

@@ -1,0 +1,50 @@
+{
+  "framework": null,
+  "installCommand": "cd frontend && npm install",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend/**,eval/replay_cache/**,eval/results/**,decipher.db}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/submissions/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/submissions",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/queue/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/queue",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/segments/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/audit/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/audit",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/eval/:path*",
+      "destination": "/api/index"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>decipher: The Problem</title>
+<link rel="stylesheet" href="onepager.css">
+<style>
+  .numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #dcd8ce; border-bottom: 1px solid #dcd8ce; margin-top: 16px; }
+  .numbers > div { padding: 11px 12px 11px 0; }
+  .numbers > div + div { padding-left: 12px; border-left: 1px solid #dcd8ce; }
+  .num { font-weight: 800; letter-spacing: -1px; font-size: 23pt; line-height: 1; color: #222826; }
+  .cap { font-size: 9pt; color: #3c4440; margin-top: 8px; line-height: 1.4; }
+
+  .excerpt { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; }
+  .sheet { font-size: 8.4pt; line-height: 1.5; color: #333; background: #fbfaf6; border: 1px solid #dcd8ce; padding: 14px 16px; }
+  .sheet .t { font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+  .sheet u { text-decoration: none; border-bottom: 1.5px solid #c0352b; }
+  .notes { font-size: 9.3pt; }
+  .notes dt { font-weight: 700; color: #c0352b; }
+  .notes dd { margin: 0 0 7px; color: #3c4440; }
+
+  .src { font-size: 7.4pt; color: #6b736e; margin-top: 10px; line-height: 1.45; }
+</style></head>
+<body><div class="page">
+  <div class="top">
+    <div class="brand">{{LOGO}}<span>de<b>cipher</b></span></div>
+    <span class="section-name">Problem</span>
+  </div>
+
+  <h1>Patients are sent home with instructions most of them can't fully read.</h1>
+  <p class="lede">A hospital stay ends with a stack of discharge papers: new medicines, changed doses, follow-up visits and warning signs. They're written in clinical shorthand, usually only in English, and handed over at the moment patients are most tired and least able to take in detail. From then on, getting it right is the patient's job.</p>
+
+  <div class="numbers">
+    <div><div class="num">36%</div><div class="cap">of U.S. adults have basic or below-basic health literacy<sup>1</sup></div></div>
+    <div><div class="num">25M</div><div class="cap">people in the U.S. speak limited English<sup>2</sup></div></div>
+    <div><div class="num">19%</div><div class="cap">of patients have an adverse event after discharge, two-thirds of them drug-related<sup>3</sup></div></div>
+    <div><div class="num">1 in 5</div><div class="cap">Medicare patients is back in the hospital within 30 days<sup>4</sup></div></div>
+  </div>
+
+  <h2>What a patient is actually handed</h2>
+  <div class="excerpt">
+    <div class="sheet">
+      <div class="t">DISCHARGE MEDICATIONS</div>
+      Warfarin 5 mg <u>PO QD</u>. Monitor <u>INR</u> weekly. Avoid green leafy vegetables.<br>
+      Metformin 500 mg PO <u>BID</u> with meals x30 days.<br>
+      Lisinopril 10 mg PO daily for <u>HTN</u>.<br>
+      Furosemide 40 mg PO <u>QAM</u>.<br>
+      Metoprolol 25 mg BID. <u>ASA</u> 81 mg daily.<br>
+      Return to ED for chest pain, <u>SOB</u>, or signs of bleeding. F/U with <u>PCP</u> in 4 wks.
+    </div>
+    <dl class="notes">
+      <dt>PO QD, BID, QAM</dt><dd>By mouth once a day, twice a day, every morning. Latin abbreviations most patients have never seen.</dd>
+      <dt>INR</dt><dd>A blood-clotting test. Missing it on warfarin can mean serious bleeding.</dd>
+      <dt>HTN, SOB, ASA, PCP</dt><dd>High blood pressure, shortness of breath, aspirin, primary care doctor.</dd>
+    </dl>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>Who it hurts most</h2>
+      <p>People who read below a high-school level, people who don't speak English well, and older adults juggling several prescriptions, often with poor eyesight or memory. Family caregivers end up decoding the papers for them, often from a distance.</p>
+    </div>
+    <div>
+      <h2>What happens when it goes wrong</h2>
+      <p>Doses get skipped or doubled, "twice daily" gets confused with "every 12 hours", and high-risk drugs like blood thinners, insulin and opioids are taken incorrectly. The result is avoidable harm, emergency visits and readmissions that cost hospitals and patients.</p>
+    </div>
+  </div>
+
+  <h2>Why it hasn't been solved</h2>
+  <p>Nurses explain the plan at the bedside, but there's rarely time to check understanding, and that conversation doesn't come home with the patient. Interpreters aren't always available, and quick translations can change a dose without anyone noticing. The paper itself stays the same: dense, abbreviated and easy to misread.</p>
+
+  <p class="src">1. National Assessment of Adult Literacy (NCES, 2003). 2. U.S. Census Bureau, American Community Survey. 3. Forster et al., <i>Annals of Internal Medicine</i>, 2003. 4. Jencks et al., <i>New England Journal of Medicine</i>, 2009.</p>
+
+  <div class="foot">
+    <span><b>decipher</b></span>
+    <span>Tanuj Karthikeyan · Anushka Pramanik</span>
+  </div>
+</div></body></html>

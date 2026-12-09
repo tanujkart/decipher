@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome amoxicilina 500 mg por vía oral tres veces al día durante 10 días.",
+  "response": "{\"medications\": [{\"drug\": \"amoxicillin\", \"dose_value\": 500, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 3.0, \"interval_hours\": null, \"duration_days\": 10, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

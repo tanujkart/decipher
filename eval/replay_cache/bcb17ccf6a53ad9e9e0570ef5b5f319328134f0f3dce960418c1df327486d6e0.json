@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "Hít albuterol 2 nhát xịt mỗi 4 đến 6 giờ khi cần thiết nếu bị khó thở.",
+  "response": "{\"medications\": [{\"drug\": \"albuterol\", \"dose_value\": 2, \"dose_unit\": \"puff\", \"route\": \"inhaled\", \"frequency_per_day\": null, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

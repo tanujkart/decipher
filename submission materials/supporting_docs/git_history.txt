@@ -1,0 +1,9 @@
+056ffc8  2026-12-08  M0: scaffolding, config, DB models, provider interface, .env.example
+25be4f3  2026-12-08  M1: normalization + comparison logic, all 31 unit tests pass
+5fd542b  2026-12-08  M2: providers (Anthropic, replay, watsonx stub), extraction validator, replay fixtures
+126f301  2026-12-08  M3-M5: pipeline, risk tiers, all API endpoints, audit trail, 42 tests pass
+af6ddee  2026-12-08  M6: eval dataset (40 samples), error injection, baseline comparison, CLI, results
+8f2dabb  2026-12-08  M7: React frontend - 5 screens (Submit, Result, Queue, Audit, Eval), builds clean
+49bf85d  2026-12-08  M8: README with Mermaid diagram, KNOWN_ISSUES.md, BOB_LOG.md updated
+b87cd40  2026-12-08  Final: all 42 tests pass, eval 98.4% detection, backend smoke test clean, frontend builds
+aebb587  2026-12-08  V2: upload→extract→check→simplify→illustrate→review→audit flow

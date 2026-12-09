@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>decipher: Final Presentation</title>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Helvetica Neue", sans-serif; color: #222826; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1920px; height: 1080px; padding: 84px 120px 70px; position: relative; overflow: hidden; background: #fff; page-break-after: always; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; }
+.cream { background: #f7f5f0; }
+.green { background: #1f5c39; color: #fff; }
+.kick { font-size: 22px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #2f7d4f; }
+.green .kick { color: #bfe3cb; }
+h1 { font-weight: 800; font-size: 60px; line-height: 1.1; letter-spacing: -1.8px; text-wrap: balance; margin-top: 18px; max-width: 1500px; }
+h1 em { font-style: normal; color: #2f7d4f; }
+.lede { font-size: 28px; line-height: 1.5; text-wrap: pretty; color: #3c4440; margin-top: 22px; max-width: 1400px; }
+.green .lede { color: #dbeee2; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 34px; display: flex; justify-content: space-between; font-size: 17px; color: #8a938d; }
+.foot b { color: #222826; font-weight: 700; }
+.green .foot, .green .foot b { color: #bfe3cb; }
+.shot { border: 1px solid #dcd8ce; border-radius: 14px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; }
+.cap { font-size: 21px; color: #3c4440; line-height: 1.45; text-wrap: pretty; }
+p, li, dd, td { text-wrap: pretty; }
+.cap b { color: #222826; }
+.mono { font-family: Menlo, monospace; }
+.grow { flex: 1; min-height: 0; }
+
+/* title */
+.title-wrap { display: grid; grid-template-columns: 1fr 820px; align-items: center; height: 100%; gap: 40px; }
+.brand { display: flex; align-items: center; gap: 26px; }
+.brand .word { font-size: 104px; font-weight: 600; letter-spacing: -3.5px; }
+.brand .word b { font-weight: 800; color: #2f7d4f; }
+.tagline { font-size: 78px; font-weight: 800; letter-spacing: -2.5px; line-height: 1.05; margin-top: 40px; }
+.tagline span { color: #2f7d4f; }
+.names { margin-top: 56px; font-size: 28px; font-weight: 600; color: #3c4440; }
+.names small { display: block; font-size: 19px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #8a938d; margin-bottom: 8px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 70px; border-top: 2px solid #222826; }
+.stats > div { padding: 34px 30px 0 0; }
+.stats > div + div { padding-left: 30px; border-left: 1px solid #dcd8ce; }
+.stats .n { font-weight: 800; letter-spacing: -3px; font-size: 96px; line-height: 1; }
+.stats .t { font-size: 25px; line-height: 1.4; color: #3c4440; margin-top: 18px; }
+.stats .s { font-size: 16px; color: #8a938d; margin-top: 16px; }
+
+/* sheet */
+.sheetrow { display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; margin-top: 50px; align-items: start; }
+.sheet { font-size: 25px; line-height: 1.6; background: #fbfaf6; border: 1px solid #dcd8ce; padding: 34px 40px; color: #333; }
+.sheet .t { font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; }
+.sheet u { text-decoration: none; border-bottom: 3px solid #c0352b; }
+.gloss dt { font-weight: 800; font-size: 25px; color: #c0352b; }
+.gloss dd { font-size: 24px; line-height: 1.45; color: #3c4440; margin: 4px 0 26px; }
+
+/* steps grid */
+.sixgrid { display: grid; grid-template-columns: repeat(3, 420px); justify-content: space-between; gap: 22px 0; margin-top: 30px; }
+.sixgrid img { width: 100%; border-radius: 10px; border: 1px solid #e4e0d6; display: block; }
+.sixgrid h3 { font-size: 24px; margin-top: 12px; }
+.sixgrid h3 span { font-weight: 800; color: #2f7d4f; margin-right: 8px; }
+.sixgrid p { font-size: 18px; color: #3c4440; line-height: 1.4; margin-top: 4px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 40px; }
+.two .cap { margin-top: 20px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 50px; align-items: start; }
+.langgrid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; margin-top: 44px; align-items: center; }
+.langstat { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #dcd8ce; }
+.langstat b { font-size: 64px; font-weight: 800; letter-spacing: -2px; color: #2f7d4f; line-height: 1; }
+.langstat span { font-size: 23px; line-height: 1.4; color: #3c4440; }
+.src { font-size: 16px; color: #8a938d; margin-top: 18px; }
+.three .cap { margin-top: 22px; font-size: 24px; }
+.vc { margin-top: auto !important; margin-bottom: auto; padding-bottom: 30px; }
+
+/* eval */
+.evalwrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 80px; margin-top: 46px; }
+.big { font-weight: 800; letter-spacing: -6px; font-size: 170px; line-height: 1; color: #2f7d4f; }
+table { width: 100%; border-collapse: collapse; font-size: 24px; }
+th { text-align: left; font-size: 17px; letter-spacing: 2px; text-transform: uppercase; color: #8a938d; padding: 0 0 14px; border-bottom: 2px solid #222826; }
+td { padding: 17px 0; border-bottom: 1px solid #e4e0d6; }
+td.r, th.r { text-align: right; }
+.bar { height: 12px; background: #eeebe4; width: 260px; display: inline-block; vertical-align: middle; margin-right: 16px; }
+.bar i { display: block; height: 100%; background: #2f7d4f; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.facts div { border-top: 1px solid #dcd8ce; padding-top: 16px; font-size: 21px; color: #3c4440; line-height: 1.4; }
+.facts b { display: block; font-weight: 800; letter-spacing: -1.5px; font-size: 52px; color: #222826; margin-bottom: 6px; }
+
+/* architecture */
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 80px; }
+.node { flex: 1; border: 2px solid #222826; border-radius: 12px; padding: 28px 22px; min-height: 250px; background: #fff; position: relative; }
+.node .who { font-size: 15px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.node.ai .who { color: #2f6fb0; } .node.code .who { color: #5d6661; } .node.human .who { color: #a14a07; }
+.node.ai { border-color: #2f6fb0; } .node.human { border-color: #c47a1d; }
+.node h4 { font-size: 30px; margin: 10px 0 8px; }
+.node p { font-size: 21px; color: #3c4440; line-height: 1.4; }
+.arrow { width: 44px; display: grid; place-items: center; font-size: 34px; color: #8a938d; }
+.stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 90px; }
+.stack div { border-top: 2px solid #222826; padding-top: 14px; }
+.stack small { font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: #8a938d; font-weight: 700; }
+.stack p { font-size: 26px; margin-top: 8px; line-height: 1.4; }
+
+/* bob */
+.bobgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; margin-top: 34px; align-items: start; }
+.bobtable td { font-size: 21px; padding: 13px 20px 13px 0; line-height: 1.35; }
+.bobtable td.mono { font-size: 17px; color: #2f7d4f; }
+.claude-line { margin-top: 26px; font-size: 22px; line-height: 1.45; color: #222826; border-left: 4px solid #2f7d4f; padding-left: 18px; }
+.tl { list-style: none; border-left: 3px solid #2f7d4f; padding-left: 30px; }
+.tl li { position: relative; margin-bottom: 15px; font-size: 20px; line-height: 1.4; color: #3c4440; }
+.tl li::before { content: ""; position: absolute; left: -40px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #2f7d4f; }
+.tl b { color: #222826; }
+.term { background: #1d2420; color: #d6e2da; border-radius: 12px; padding: 26px 30px; font-family: Menlo, monospace; font-size: 17px; line-height: 1.65; }
+.term .p { color: #7fc79a; }
+.term .h { color: #e8c46a; }
+.term .c { color: #8a978f; }
+.term + .term { margin-top: 22px; }
+
+.aitable td { font-size: 24px; vertical-align: top; padding: 20px 28px 20px 0; line-height: 1.45; }
+.aitable td:first-child { font-weight: 800; width: 280px; }
+.aitable td:nth-child(2) { width: 320px; color: #2f7d4f; font-weight: 700; }
+
+.thanks { margin: auto 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 80px; }
+.tryit { text-align: center; }
+.qr { background: #fff; padding: 22px; border-radius: 20px; display: inline-block; }
+.tryurl { margin-top: 22px; font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #bfe3cb; }
+.tryurl2 { margin-top: 6px; font-size: 32px; font-weight: 700; color: #fff; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; margin-top: 90px; }
+.cols3 h3 { font-size: 24px; letter-spacing: 2px; text-transform: uppercase; color: #2f7d4f; margin-bottom: 16px; }
+.cols3 li { font-size: 29px; line-height: 1.45; margin-bottom: 30px; color: #3c4440; list-style: none; padding-left: 22px; position: relative; }
+.cols3 li::before { content: ""; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; background: #2f7d4f; border-radius: 50%; }
+</style></head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide cream">
+  <div class="title-wrap">
+    <div>
+      <div class="brand"><svg width="120" height="120" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="0" y="0" width="48" height="48" rx="12" fill="#2f7d4f" />
+        <path d="M10 8 H28 L36 16 V40 H10 Z" fill="#ffffff" />
+        <path d="M28 8 V16 H36" fill="#d7e9dd" />
+        <rect x="14" y="14" width="10" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="19.5" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="25" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="30.5" width="12" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <circle cx="27" cy="27" r="8.5" fill="#fff8d6" stroke="#1d2420" stroke-width="3" />
+        <rect x="22.5" y="25.6" width="9" height="2.8" rx="1.4" fill="#2f7d4f" />
+        <line x1="33.2" y1="33.2" x2="40" y2="40" stroke="#1d2420" stroke-width="4.2" stroke-linecap="round" />
+      </svg><div class="word">de<b>cipher</b></div></div>
+      <div class="tagline">Doctor's orders, <span>decoded.</span></div>
+      <p class="lede" style="font-size:30px">Hospital discharge papers, turned into simple picture steps that patients can follow at home, in their own language.</p>
+      <div class="names"><small>Team</small>Tanuj Karthikeyan &nbsp;·&nbsp; Anushka Pramanik</div>
+    </div>
+    <div><svg width="820" viewBox="0 0 460 300" aria-hidden="true">
+      <g transform="translate(18 24) rotate(-4)">
+        <rect width="190" height="250" rx="10" fill="#fff" stroke="#e4e0d6" stroke-width="2" />
+        <rect x="18" y="20" width="96" height="9" rx="4" fill="#1d2420" opacity=".75" />
+        <rect x="18" y="44" width="150" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="56" width="140" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="68" width="154" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="80" width="120" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="92" width="148" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="104" width="136" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="116" width="152" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="128" width="110" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="140" width="146" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="152" width="154" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="164" width="128" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="176" width="150" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="188" width="142" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="200" width="118" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="212" width="150" height="5" rx="2.5" fill="#cfd6d1" />
+        <rect x="18" y="224" width="96" height="5" rx="2.5" fill="#cfd6d1" />
+      </g>
+      <circle cx="150" cy="150" r="52" fill="#fff8d6" fill-opacity=".95" stroke="#1d2420" stroke-width="9" />
+      <text x="150" y="146" text-anchor="middle" font-size="16" font-weight="800" fill="#1d2420" font-family="-apple-system, sans-serif">Take 5 mg</text>
+      <text x="150" y="166" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2f7d4f" font-family="-apple-system, sans-serif">each morning</text>
+      <line x1="188" y1="188" x2="222" y2="222" stroke="#1d2420" stroke-width="14" stroke-linecap="round" />
+      <path d="M232 132 C 256 112, 270 112, 286 124" fill="none" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10" />
+      <path d="M280 112 L292 127 L274 132" fill="none" stroke="#2f7d4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <g transform="translate(290 46) rotate(3)">
+        <rect width="156" height="214" rx="16" fill="#fff" stroke="#e4e0d6" stroke-width="2" />
+        <clipPath id="c"><rect width="156" height="96" rx="16" /></clipPath>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcbf5" /><stop offset="1" stop-color="#fde9b5" /></linearGradient></defs>
+        <g clip-path="url(#c)">
+          <rect width="156" height="96" fill="url(#sky)" />
+          <circle cx="128" cy="24" r="12" fill="#ffd23f" />
+          <rect y="70" width="156" height="26" fill="#d9b88f" />
+          <circle cx="78" cy="62" r="14" fill="#f6bf98" stroke="rgba(0,0,0,.25)" stroke-width="1.5" />
+          <line x1="69" y1="62" x2="87" y2="62" stroke="rgba(0,0,0,.18)" stroke-width="1.5" />
+        </g>
+        <circle cx="22" cy="20" r="12" fill="#1d2420" />
+        <text x="22" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="-apple-system, sans-serif">1</text>
+        <rect x="14" y="110" width="104" height="11" rx="5" fill="#1d2420" />
+        <rect x="14" y="132" width="126" height="7" rx="3.5" fill="#b8c2bc" />
+        <rect x="14" y="146" width="96" height="7" rx="3.5" fill="#b8c2bc" />
+        <rect x="14" y="170" width="90" height="28" rx="14" fill="#e7f2ea" stroke="#b9d9c4" stroke-width="2" />
+        <text x="59" y="189" text-anchor="middle" font-size="12" font-weight="800" fill="#1f5c39" font-family="-apple-system, sans-serif">🔊 Read it</text>
+      </g>
+    </svg></div>
+  </div>
+  <div class="foot"><span>Built with IBM Bob</span><span>Prototype · synthetic data only</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="kick">The problem</div>
+  <h1>Patients are sent home with instructions most of them can't fully read.</h1>
+  <p class="lede">Discharge papers are written in clinical shorthand, usually only in English, and handed over when patients are most tired. From then on, getting every dose right is the patient's job.</p>
+  <div class="stats">
+    <div><div class="n">36%</div><div class="t">of U.S. adults have basic or below-basic health literacy</div><div class="s">National Assessment of Adult Literacy, 2003</div></div>
+    <div><div class="n">25M</div><div class="t">people in the U.S. have limited English proficiency</div><div class="s">U.S. Census Bureau, ACS</div></div>
+    <div><div class="n">19%</div><div class="t">of patients have an adverse event after discharge, most often drug-related</div><div class="s">Forster et al., Ann Intern Med, 2003</div></div>
+    <div><div class="n">1 in 5</div><div class="t">Medicare patients is back in the hospital within 30 days</div><div class="s">Jencks et al., NEJM, 2009</div></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>2</span></div>
+</section>
+
+<!-- 3 THE PAPER -->
+<section class="slide cream">
+  <div class="kick">What a patient is actually handed</div>
+  <h1>Six medicines, four abbreviations a line, and no picture of the day.</h1>
+  <div class="sheetrow">
+    <div class="sheet">
+      <div class="t">DISCHARGE MEDICATIONS</div>
+      Warfarin 5 mg <u>PO QD</u>. Monitor <u>INR</u> weekly. Avoid green leafy vegetables.<br>
+      Metformin 500 mg PO <u>BID</u> with meals x30 days.<br>
+      Lisinopril 10 mg PO daily for <u>HTN</u>.<br>
+      Furosemide 40 mg PO <u>QAM</u>.<br>
+      Metoprolol 25 mg BID. <u>ASA</u> 81 mg daily.<br>
+      Return to ED for chest pain, <u>SOB</u>, or signs of bleeding. F/U with <u>PCP</u> in 4 wks.
+    </div>
+    <dl class="gloss">
+      <dt>PO QD · BID · QAM</dt><dd>By mouth once a day, twice a day, every morning. Latin most patients have never seen.</dd>
+      <dt>INR</dt><dd>A blood-clotting test. Missing it on warfarin can mean serious bleeding.</dd>
+      <dt>HTN · SOB · ASA · PCP</dt><dd>High blood pressure, shortness of breath, aspirin, primary care doctor.</dd>
+      <dt>Translation</dt><dd>When it happens at all, a quick translation can change a dose and nobody notices.</dd>
+    </dl>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>3</span></div>
+</section>
+
+<!-- 4 MEET DECIPHER -->
+<section class="slide">
+  <div class="kick">Our solution</div>
+  <h1>Paste the papers. Get a <em>picture guide</em>, one step at a time.</h1>
+  <div class="two" style="margin-top:46px">
+    <div><div class="shot"><img src="screenshots/01_home.png"></div>
+      <p class="cap"><b>1 &nbsp;Paste.</b> Drop in the discharge papers, pick English, Spanish or Vietnamese, and choose phone, calendar or Gmail alerts.</p></div>
+    <div><div class="shot"><img src="screenshots/02_guide_step1.png"></div>
+      <p class="cap"><b>2 &nbsp;Follow.</b> One instruction per screen with a picture, plain words, big Back and Next buttons, and Read it to me.</p></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>4</span></div>
+</section>
+
+<!-- 5 HOW IT WORKS -->
+<section class="slide cream">
+  <div class="kick">How it works</div>
+  <h1 style="font-size:50px">Six steps from paperwork to a guide the patient can trust.</h1>
+  <div class="sixgrid">
+    <div><img src="steps/decipherstep1.png"><h3><span>1</span>Reads the paperwork</h3><p>An LLM pulls out every medicine, dose, visit and warning, tied to its source line.</p></div>
+    <div><img src="steps/decipherstep2.png"><h3><span>2</span>Builds the day</h3><p>Plain code turns doses into a daily schedule and flags clashes.</p></div>
+    <div><img src="steps/decipherstep3.png"><h3><span>3</span>Translates and double-checks</h3><p>Back-translated and compared field by field: drug, dose, time.</p></div>
+    <div><img src="steps/decipherstep4.png"><h3><span>4</span>Draws each step</h3><p>Sky for the time, a meal for "with food", a crossed-out picture for "don't".</p></div>
+    <div><img src="steps/decipherstep5.png"><h3><span>5</span>Gets a human sign-off</h3><p>High-risk drugs go to a pharmacist or nurse before release.</p></div>
+    <div><img src="steps/decipherstep6.png"><h3><span>6</span>Keeps a record</h3><p>A hash-chained log of the source, every output and every approval.</p></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>5</span></div>
+</section>
+
+<!-- 6 FOR PATIENTS -->
+<section class="slide">
+  <div class="kick">Built for people who struggle to read</div>
+  <h1>Pictures that match real life, and simpler words on request.</h1>
+  <div class="three vc">
+    <div><div class="shot"><img src="screenshots/card_simpler_words.png"></div>
+      <p class="cap"><b>"I don't understand"</b> turns a step into short, one-idea lines with icons, using only facts already on the card.</p></div>
+    <div><div class="shot"><img src="screenshots/card_twice_daily.png"></div>
+      <p class="cap"><b>Twice a day is two pictures:</b> a morning and an evening sky, each with its time and a bowl because it's taken with food.</p></div>
+    <div><div class="shot"><img src="screenshots/card_do_not.png"></div>
+      <p class="cap"><b>"Don't" steps are crossed out,</b> like the leafy greens that interfere with warfarin.</p></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>6</span></div>
+</section>
+
+<!-- 6b LANGUAGE -->
+<section class="slide cream">
+  <div class="kick">In the patient's own language</div>
+  <h1>A real translation, read aloud in a real voice.</h1>
+  <div class="langgrid">
+    <div class="shot"><img src="screenshots/card_vietnamese.png"></div>
+    <div>
+      <div class="langstat"><b>62%</b><span>of people in the U.S. who speak another language at home speak <strong>Spanish</strong>, 12 times more than the next language.</span></div>
+      <div class="langstat"><b>57%</b><span>of <strong>Vietnamese</strong> speakers speak English less than very well, the highest share of any major language.</span></div>
+      <p class="cap" style="font-size:23px;margin-top:30px"><b>Every step shows the translated sentence</b> next to the picture, and <b>"Read it in Tiếng Việt"</b> plays a recorded native voice, so it sounds right even on a phone with no Vietnamese voice installed.</p>
+      <p class="src">Census Bureau, ACS 2019; Migration Policy Institute.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>7</span></div>
+</section>
+
+<!-- 7 SAFETY -->
+<section class="slide">
+  <div class="kick">Safety</div>
+  <h1>AI drafts it. Code checks it. <em>A person signs off.</em></h1>
+  <div class="two">
+    <div><div class="shot"><img src="screenshots/07_review_queue.png"></div>
+      <p class="cap"><b>Clinician review.</b> Each flagged section shows why it needs a human (high-alert drug, reading level, mismatch), the source, the translation and the back-translation side by side.</p></div>
+    <div><div class="shot"><img src="screenshots/08_audit_log.png"></div>
+      <p class="cap"><b>Tamper-evident audit log.</b> Every entry stores SHA-256(previous hash + content). One click re-checks the whole chain, so any later edit is caught.</p></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>8</span></div>
+</section>
+
+<!-- 8 EVAL -->
+<section class="slide cream">
+  <div class="kick">Does it work?</div>
+  <h1>We planted errors in 40 translations to see what gets caught.</h1>
+  <div class="evalwrap">
+    <div>
+      <div class="big">98.4%</div>
+      <p class="lede" style="margin-top:14px">of injected errors detected, with <b>0% false positives</b>. The comparison is pure Python. No LLM judges safety.</p>
+      <div class="facts" style="grid-template-columns:1fr 1fr">
+        <div><b>42</b>automated tests, all passing</div>
+        <div><b>40</b>synthetic discharge samples with ground truth</div>
+      </div>
+    </div>
+    <table>
+      <tr><th>Injected error</th><th>Detected</th><th class="r">Rate</th></tr>
+      <tr><td>Changed dose number</td><td><span class="bar"><i style="width:100%"></i></span>37 / 37</td><td class="r">100%</td></tr>
+      <tr><td>Changed frequency</td><td><span class="bar"><i style="width:91.9%"></i></span>34 / 37</td><td class="r">91.9%</td></tr>
+      <tr><td>Swapped drug</td><td><span class="bar"><i style="width:100%"></i></span>37 / 37</td><td class="r">100%</td></tr>
+      <tr><td>Changed duration</td><td><span class="bar"><i style="width:100%"></i></span>37 / 37</td><td class="r">100%</td></tr>
+      <tr><td>Dropped medication</td><td><span class="bar"><i style="width:100%"></i></span>37 / 37</td><td class="r">100%</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Replay mode, synthetic data. A text-similarity baseline (simulated, see docs/KNOWN_ISSUES.md) caught 20%. Not clinically validated.</span><span>9</span></div>
+</section>
+
+<!-- 9 ARCHITECTURE -->
+<section class="slide">
+  <div class="kick">Architecture</div>
+  <h1>The LLM only reads and translates. Every safety decision is code or a human.</h1>
+  <div class="vc">
+  <div class="flow">
+    <div class="node code"><div class="who">Code</div><h4>Segment</h4><p>Split the papers into sections</p></div><div class="arrow">→</div>
+    <div class="node ai"><div class="who">LLM</div><h4>Extract</h4><p>Medicines, doses, times, warnings as JSON</p></div><div class="arrow">→</div>
+    <div class="node ai"><div class="who">LLM</div><h4>Translate</h4><p>Simplify, translate, then back-translate</p></div><div class="arrow">→</div>
+    <div class="node code"><div class="who">Code</div><h4>Compare + risk</h4><p>Field-by-field diff, schedule, reading level, risk tier</p></div><div class="arrow">→</div>
+    <div class="node human"><div class="who">Human</div><h4>Review</h4><p>Approve, edit or reject flagged plans</p></div><div class="arrow">→</div>
+    <div class="node code"><div class="who">Code</div><h4>Guide + log</h4><p>Picture cards and hash-chained audit</p></div>
+  </div>
+  <div class="stack">
+    <div><small>Backend</small><p>Python 3.11, FastAPI, SQLAlchemy, SQLite</p></div>
+    <div><small>Frontend</small><p>React 18, Vite, hand-drawn SVG scenes, recorded voices + Web Speech API</p></div>
+    <div><small>LLM layer</small><p>Pluggable providers: Claude (live), replay cache, watsonx.ai interface</p></div>
+    <div><small>Quality</small><p>pytest (42 tests), eval harness with error injection</p></div>
+  </div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>10</span></div>
+</section>
+
+<!-- 10 IBM BOB -->
+<section class="slide cream">
+  <div class="kick">Where we used IBM Bob</div>
+  <h1>IBM Bob built the engine: every safety check, test and API.</h1>
+  <div class="bobgrid">
+    <table class="bobtable">
+      <tr><th>What Bob built</th><th>Where it lives</th></tr>
+      <tr><td><b>Project setup</b> and data models</td><td class="mono">backend/app/core, models</td></tr>
+      <tr><td><b>Dose, unit and frequency checks</b>, written test-first</td><td class="mono">pipeline/normalization.py<br>pipeline/comparison.py</td></tr>
+      <tr><td><b>LLM providers</b> and the replay cache</td><td class="mono">backend/app/providers</td></tr>
+      <tr><td><b>Pipeline, risk tiers, audit chain</b></td><td class="mono">orchestrator.py, risk.py, audit.py</td></tr>
+      <tr><td><b>REST API</b> for submit, review and audit</td><td class="mono">backend/app/api</td></tr>
+      <tr><td><b>42 automated tests</b></td><td class="mono">backend/tests</td></tr>
+      <tr><td><b>Evaluation harness</b>, 40-sample dataset</td><td class="mono">eval/run.py, eval/dataset</td></tr>
+      <tr><td><b>Docs</b> and the build log</td><td class="mono">README.md, docs/BOB_LOG.md</td></tr>
+    </table>
+    <div>
+      <div class="term"><span class="p">$</span> git log --oneline --reverse<br>
+<span class="h">056ffc8</span> M0: scaffolding, config, DB models<br>
+<span class="h">25be4f3</span> M1: normalization + comparison, 31 tests pass<br>
+<span class="h">5fd542b</span> M2: providers (Anthropic, replay, watsonx stub)<br>
+<span class="h">126f301</span> M3-M5: pipeline, risk tiers, API, audit trail<br>
+<span class="h">af6ddee</span> M6: eval dataset, error injection, baseline<br>
+<span class="h">8f2dabb</span> M7: React frontend, 5 screens<br>
+<span class="h">49bf85d</span> M8: README, KNOWN_ISSUES.md, BOB_LOG.md<br>
+<span class="h">b87cd40</span> Final: 42 tests pass, eval 98.4% detection</div>
+      <div class="term"><span class="c"># bugs Bob's tests caught (docs/BOB_LOG.md)</span><br>
+<span class="p">M1</span> Drug swap reported as MISSING + EXTRA.<br>&nbsp;&nbsp;&nbsp;A failing test caught it; now DRUG_MISMATCH.<br>
+<span class="p">M3</span> IndexError in run_pipeline.<br>&nbsp;&nbsp;&nbsp;Fixed by tracking translations in the loop.</div>
+      <p class="claude-line">We used Claude solely for the UI design: the patient-facing picture guide and its visuals.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Full record of what Bob generated, reviewed and fixed: docs/BOB_LOG.md</span><span>11</span></div>
+</section>
+
+<!-- 11 AI USED -->
+<section class="slide">
+  <div class="kick">AI technologies used</div>
+  <h1>Where AI is used, and what it is allowed to do.</h1>
+  <table class="aitable" style="margin-top:44px">
+    <tr><th>Technology</th><th>Role</th><th>What it did</th></tr>
+    <tr><td>IBM Bob</td><td>Primary dev tool</td><td>Built the backend, safety pipeline, API, tests, eval harness and docs across milestones M0–M8.</td></tr>
+    <tr><td>Claude API</td><td>Runtime LLM</td><td>Extracts medications as JSON, simplifies, translates and back-translates. Never makes the safety call.</td></tr>
+    <tr><td>IBM watsonx.ai</td><td>Next provider</td><td>The provider interface is in place (<span class="mono">watsonx_stub.py</span>), ready for a Granite model to swap in.</td></tr>
+    <tr><td>Claude Code</td><td>UI design only</td><td>Used solely for the UI design of the patient-facing picture guide and these slides. No backend or safety logic.</td></tr>
+    <tr><td>Text-to-speech</td><td>Patient voice</td><td>Vietnamese and Spanish steps play clips recorded with native system voices. Anything else uses the device's own voice.</td></tr>
+    <tr><td>Replay cache</td><td>Reproducibility</td><td>Every LLM call is cached by SHA-256, so demos, tests and the eval run with no API key.</td></tr>
+  </table>
+  <div class="foot"><span><b>decipher</b></span><span>12</span></div>
+</section>
+
+<!-- 12 NEXT -->
+<section class="slide cream">
+  <div class="kick">Limits and next steps</div>
+  <h1>A working prototype, honest about what it isn't yet.</h1>
+  <div class="cols3">
+    <div><h3>Today</h3><ul>
+      <li>Synthetic data only, not clinically validated</li>
+      <li>Spanish and Vietnamese, with recorded voices for the demo texts</li>
+      <li>Real pill colors only for warfarin and levothyroxine</li>
+    </ul></div>
+    <div><h3>Next</h3><ul>
+      <li>Swap in IBM watsonx.ai Granite as the LLM</li>
+      <li>Pill images from a drug database (e.g. NLM)</li>
+      <li>Cloud voices for any text, then Chinese and more languages</li>
+    </ul></div>
+    <div><h3>To prove it</h3><ul>
+      <li>Usability tests with low-literacy and LEP patients</li>
+      <li>Pharmacist review of the high-alert rules</li>
+      <li>Pilot on real (de-identified) discharge papers</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span><b>decipher</b></span><span>13</span></div>
+</section>
+
+<!-- 13 THANKS -->
+<section class="slide green">
+  <div class="thanks">
+    <div>
+      <div class="brand"><svg width="120" height="120" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="0" y="0" width="48" height="48" rx="12" fill="#2f7d4f" />
+        <path d="M10 8 H28 L36 16 V40 H10 Z" fill="#ffffff" />
+        <path d="M28 8 V16 H36" fill="#d7e9dd" />
+        <rect x="14" y="14" width="10" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="19.5" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="25" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="30.5" width="12" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <circle cx="27" cy="27" r="8.5" fill="#fff8d6" stroke="#1d2420" stroke-width="3" />
+        <rect x="22.5" y="25.6" width="9" height="2.8" rx="1.4" fill="#2f7d4f" />
+        <line x1="33.2" y1="33.2" x2="40" y2="40" stroke="#1d2420" stroke-width="4.2" stroke-linecap="round" />
+      </svg><div class="word" style="color:#fff">de<b style="color:#bfe3cb">cipher</b></div></div>
+      <div class="tagline" style="color:#fff">Doctor's orders, <span style="color:#ffe38a">decoded.</span></div>
+      <p class="lede" style="margin-top:30px">Thank you.</p>
+      <div class="names" style="color:#fff"><small style="color:#bfe3cb">Team</small>Tanuj Karthikeyan &nbsp;·&nbsp; Anushka Pramanik</div>
+    </div>
+    <div class="tryit">
+      <div class="qr"><svg style="width:300px;height:300px;display:block" xmlns="http://www.w3.org/2000/svg" class="segno"><g transform="scale(10)"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#1d2420" d="M2 2.5h7m2 0h3m2 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m1 0h2m2 0h1m1 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h9m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m7 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m2 0h6m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m1 0h3m-17 1h3m1 0h2m2 0h2m1 0h1m1 0h1m2 0h3m6 0h2m-27 1h2m1 0h1m4 0h1m2 0h1m2 0h1m1 0h8m1 0h1m1 0h1m-25 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h6m-28 1h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m4 0h1m-29 1h1m2 0h1m2 0h1m2 0h1m1 0h2m3 0h2m3 0h1m1 0h1m2 0h3m-28 1h2m1 0h1m2 0h1m2 0h3m3 0h4m2 0h2m1 0h2m1 0h1m-29 1h1m1 0h1m2 0h3m1 0h1m4 0h3m2 0h1m1 0h5m1 0h2m-28 1h1m3 0h1m4 0h2m1 0h3m4 0h1m3 0h2m-26 1h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h2m2 0h2m1 0h2m-28 1h1m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m-26 1h1m3 0h4m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m3 0h1m-25 1h4m1 0h5m2 0h1m2 0h1m1 0h4m1 0h5m-28 1h2m1 0h1m1 0h1m1 0h7m2 0h11m-20 1h2m1 0h3m2 0h1m1 0h1m1 0h1m3 0h2m1 0h2m-29 1h7m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h1m1 0h1m9 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m2 0h8m-28 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m3 0h2m4 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m3 0h1m2 0h1m4 0h1m-29 1h1m5 0h1m1 0h5m1 0h2m2 0h1m1 0h2m2 0h1m2 0h1m-28 1h7m2 0h6m3 0h3m1 0h2m3 0h1"/></g></svg></div>
+      <div class="tryurl">Try it live</div>
+      <div class="tryurl2">decipher-ibm.vercel.app</div>
+    </div>
+  </div>
+  <div class="foot"><span>Built with IBM Bob</span><span>Prototype · not for patient care</span></div>
+</section>
+
+</body></html>

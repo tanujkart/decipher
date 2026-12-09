@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "Uống furosemide 40 mg bằng đường uống một lần mỗi ngày vào buổi sáng.",
+  "response": "{\"medications\": [{\"drug\": \"furosemide\", \"dose_value\": 40, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome amoxicilina 500 mg por vía oral tres veces al día durante 10 días.",
+  "response": "Take amoxicillin 500 mg by mouth three times daily for 10 days."
+}

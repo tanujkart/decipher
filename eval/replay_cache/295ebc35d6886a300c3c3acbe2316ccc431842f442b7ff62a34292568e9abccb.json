@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome levotiroxina 50 mcg por vía oral una vez al día con el estómago vacío.",
+  "response": "Take levothyroxine 50 mcg orally once daily on an empty stomach."
+}

@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống metformin 500 mg hai lần mỗi ngày trong bữa ăn, trong 30 ngày. Uống lisinopril 10 mg một lần mỗi ngày để điều trị huyết áp.",
+  "response": "Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure."
+}

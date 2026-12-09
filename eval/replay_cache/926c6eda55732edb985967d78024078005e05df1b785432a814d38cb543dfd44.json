@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Inhale albuterol, 2 inhalaciones cada 4 a 6 horas según sea necesario para la falta de aire.",
+  "response": "Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath."
+}

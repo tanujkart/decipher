@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống doxycycline 100 mg hai lần mỗi ngày trong 21 ngày. Tránh ánh nắng trực tiếp.",
+  "response": "Take doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight."
+}

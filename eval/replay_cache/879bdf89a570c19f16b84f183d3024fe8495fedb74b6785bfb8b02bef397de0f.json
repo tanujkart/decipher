@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "vi",
+  "input_preview": "Uống prednisone 40 mg bằng đường uống một lần mỗi ngày trong 5 ngày. Uống omeprazole 20 mg bằng đường uống một lần mỗi ngày trong 30 ngày.",
+  "response": "{\"medications\": [{\"drug\": \"prednisone\", \"dose_value\": 40, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": 5, \"special_instructions\": [], \"confidence\": 0.95}, {\"drug\": \"omeprazole\", \"dose_value\": 20, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 1.0, \"interval_hours\": null, \"duration_days\": 30, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

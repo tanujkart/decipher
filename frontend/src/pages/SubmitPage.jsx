@@ -1,146 +1,136 @@
 import { useState } from 'react'
 import { createSubmission } from '../api/client'
+import { go } from '../lib/util'
+import HeroArt from '../components/HeroArt'
 
-const SAMPLES = {
-  s1: {
-    label: 'Warfarin (High-Alert)',
-    text: 'Take warfarin 5 mg by mouth once daily. Monitor INR weekly. Avoid green leafy vegetables.',
-  },
-  s2: {
-    label: 'Multi-Drug',
-    text: 'Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure.',
-  },
-  s3: {
-    label: 'High-Alert Opioid',
-    text: 'Take insulin glargine 20 units subcutaneously at bedtime. Take oxycodone 5 mg by mouth every 6 hours as needed for pain. Do not drive while taking oxycodone.',
-  },
-}
+// English needs no translation. The backend only accepts es/vi as a target,
+// so English plans run with 'es' and the guide simply shows the original text.
+const CHOICES = [['en', 'English'], ['es', 'Español'], ['vi', 'Tiếng Việt']]
+const ALERTS = [['phone', '📱', 'Phone'], ['calendar', '📅', 'Calendar'], ['gmail', '✉️', 'Gmail']]
 
-const LANG_NAMES = { es: 'Spanish (Español)', vi: 'Vietnamese (Tiếng Việt)' }
-
-const FLOW_STEPS = [
-  { n: '1', label: 'Upload', desc: 'Paste discharge text, pick language & options' },
-  { n: '2', label: 'Extract', desc: 'AI pulls out meds, appointments, warnings — each linked to its source line' },
-  { n: '3', label: 'Check', desc: 'Code builds daily schedule and flags conflicts' },
-  { n: '4', label: 'Simplify', desc: 'Translation simplified to ~5th-grade, verified with readability score' },
-  { n: '5', label: 'Illustrate', desc: 'Each instruction becomes a step card' },
-  { n: '6', label: 'Review', desc: 'Clinician sees source + output side by side, approves or edits' },
-  { n: '7', label: 'Audit', desc: 'Source hash, model outputs, reviewer, timestamp — all recorded' },
+// Each paragraph is a real discharge section. Paragraphs are separated by a blank
+// line because the pipeline checks each section on its own.
+const EXAMPLES = [
+  {
+    label: 'Heart & blood thinner',
+    text: [
+      'Take warfarin 5 mg by mouth once daily. Monitor INR weekly. Avoid green leafy vegetables.',
+      'Take metformin 500 mg twice daily with meals for 30 days. Take lisinopril 10 mg once daily for blood pressure.',
+      'Take furosemide 40 mg orally once daily in the morning.',
+      'Take amlodipine 5 mg once daily. Take metoprolol 25 mg twice daily. Take aspirin 81 mg once daily.',
+    ].join('\n\n'),
+  },
+  {
+    label: 'After surgery',
+    text: [
+      'Take insulin glargine 20 units subcutaneously at bedtime. Take oxycodone 5 mg by mouth every 6 hours as needed for pain. Do not drive while taking oxycodone.',
+      'Take prednisone 40 mg orally once daily for 5 days. Take omeprazole 20 mg orally once daily for 30 days.',
+      'Take amoxicillin 500 mg by mouth three times daily for 10 days.',
+      'Take gabapentin 300 mg three times daily. May cause dizziness.',
+    ].join('\n\n'),
+  },
+  {
+    label: 'Breathing',
+    text: [
+      'Inhale albuterol 2 puffs every 4 to 6 hours as needed for shortness of breath.',
+      'Take azithromycin 250 mg once daily for 5 days.',
+      'Take prednisone 40 mg orally once daily for 5 days. Take omeprazole 20 mg orally once daily for 30 days.',
+    ].join('\n\n'),
+  },
+  {
+    label: 'Infection',
+    text: [
+      'Take clarithromycin 500 mg orally every 12 hours for 14 days.',
+      'Take ibuprofen 400 mg orally every 8 hours for 5 days.',
+      'Take levothyroxine 50 mcg orally once daily on an empty stomach.',
+      'Take doxycycline 100 mg twice daily for 21 days. Avoid direct sunlight.',
+    ].join('\n\n'),
+  },
 ]
 
-export default function SubmitPage({ onResult }) {
+export default function PastePage() {
   const [text, setText] = useState('')
-  const [lang, setLang] = useState('es')
-  const [largeText, setLargeText] = useState(false)
-  const [audioFirst, setAudioFirst] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [lang, setLang] = useState('en')
+  const [alerts, setAlerts] = useState([])
+  const toggleAlert = k => setAlerts(a => a.includes(k) ? a.filter(x => x !== k) : [...a, k])
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
 
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!text.trim()) return
-    setLoading(true)
-    setError(null)
+  async function make() {
+    setBusy(true); setError(null)
     try {
-      const result = await createSubmission(text, lang, { large_text: largeText, audio_first: audioFirst })
-      onResult(result)
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
+      const r = await createSubmission(text, lang === 'en' ? 'es' : lang)
+      const q = new URLSearchParams()
+      if (lang === 'en') q.set('lang', 'en')
+      if (alerts.length) q.set('alerts', alerts.join(','))
+      go(`/guide/${r.id}${q.toString() ? `?${q}` : ''}`)
+    } catch (e) {
+      setError(e.message); setBusy(false)
     }
   }
 
+  if (busy) return (
+    <div className="center-screen">
+      <div className="big-spinner" />
+      <h2>Making your picture guide…</h2>
+    </div>
+  )
+
   return (
-    <div className="page">
-      {/* Flow overview */}
-      <div className="card" style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: 15, fontWeight: 700, marginBottom: 14 }}>How it works</h2>
-        <div style={{ display: 'flex', gap: 0, overflowX: 'auto', paddingBottom: 4 }}>
-          {FLOW_STEPS.map((s, i) => (
-            <div key={s.n} style={{ display: 'flex', alignItems: 'flex-start', flexShrink: 0 }}>
-              <div style={{ textAlign: 'center', width: 110 }}>
-                <div style={{
-                  width: 32, height: 32, borderRadius: '50%',
-                  background: 'var(--accent)', color: '#fff',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontWeight: 700, fontSize: 14, margin: '0 auto 6px'
-                }}>{s.n}</div>
-                <div style={{ fontWeight: 700, fontSize: 13 }}>{s.label}</div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.4, marginTop: 2 }}>{s.desc}</div>
-              </div>
-              {i < FLOW_STEPS.length - 1 && (
-                <div style={{ width: 20, paddingTop: 14, color: 'var(--muted)', fontSize: 16, flexShrink: 0 }}>→</div>
-              )}
-            </div>
-          ))}
-        </div>
+    <div className="home">
+      <section className="home-left">
+        <div className="kicker">For patients going home from the hospital</div>
+        <h1 className="slogan">Doctor's orders,<br /><span>decoded.</span></h1>
+        <p className="slogan-sub">Paste your discharge papers. Get simple picture steps you can follow at home.</p>
+        <div className="hero-art"><HeroArt /></div>
+        <ul className="perks">
+          <li><span>🖼️</span>A picture for every step</li>
+          <li><span>🔊</span>Read out loud</li>
+          <li><span>❓</span>Simpler words any time</li>
+        </ul>
+      </section>
+
+      <section className="home-right">
+      <h2 className="form-title">Paste the instructions</h2>
+      <textarea
+        className="paste"
+        rows={10}
+        value={text}
+        onChange={e => setText(e.target.value)}
+        placeholder="Paste the discharge paperwork here…"
+        aria-label="Discharge instructions"
+      />
+
+      <div className="examples">
+        <span className="muted">Try an example:</span>
+        {EXAMPLES.map(ex => (
+          <button key={ex.label} className="chip" onClick={() => setText(ex.text)}>{ex.label}</button>
+        ))}
       </div>
 
-      <h1 className="page-title">Step 1 — Upload Discharge Instructions</h1>
-
-      <div className="card">
-        <div className="form-group">
-          <label>Load Sample</label>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {Object.entries(SAMPLES).map(([key, s]) => (
-              <button key={key} className="btn btn-secondary" type="button" onClick={() => setText(s.text)}>
-                {s.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="source-text">English Discharge / Medication Instructions</label>
-            <textarea
-              id="source-text"
-              rows={largeText ? 12 : 8}
-              value={text}
-              onChange={e => setText(e.target.value)}
-              placeholder="Paste discharge paperwork or medication instructions here…&#10;&#10;Tip: separate instructions into paragraphs (blank line between) to process each as its own segment."
-              required
-              style={{ fontSize: largeText ? 18 : 14 }}
-            />
-            <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4 }}>
-              PDF upload: paste the text here. OCR integration is planned for a future release.
-            </div>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label htmlFor="target-lang">Target Language</label>
-              <select id="target-lang" value={lang} onChange={e => setLang(e.target.value)}>
-                {Object.entries(LANG_NAMES).map(([code, name]) => (
-                  <option key={code} value={code}>{name}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="form-group" style={{ marginBottom: 0 }}>
-              <label>Patient Presentation Options</label>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 6 }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 14, textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>
-                  <input type="checkbox" checked={largeText} onChange={e => setLargeText(e.target.checked)} />
-                  Large text mode
-                </label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 14, textTransform: 'none', letterSpacing: 0, fontWeight: 400 }}>
-                  <input type="checkbox" checked={audioFirst} onChange={e => setAudioFirst(e.target.checked)} />
-                  Audio-first (flag for TTS in patient-facing output)
-                </label>
-              </div>
-            </div>
-          </div>
-
-          {error && <div className="error-box" role="alert">{error}</div>}
-
-          <button className="btn btn-primary" type="submit" disabled={loading || !text.trim()}>
-            {loading && <span className="spinner" aria-hidden="true" />}
-            {loading ? 'Processing pipeline…' : 'Run — Extract · Check · Translate · Simplify'}
+      <div className="lang-row" role="radiogroup" aria-label="Patient's language">
+        <span className="muted">Patient speaks:</span>
+        {CHOICES.map(([code, name]) => (
+          <button key={code} role="radio" aria-checked={lang === code} className={`chip ${lang === code ? 'on' : ''}`} onClick={() => setLang(code)}>
+            {name}
           </button>
-        </form>
+        ))}
       </div>
+
+      <div className="lang-row" role="group" aria-label="Alerts">
+        <span className="muted">Alerts:</span>
+        {ALERTS.map(([k, icon, name]) => (
+          <button key={k} aria-pressed={alerts.includes(k)} className={`chip ${alerts.includes(k) ? 'on' : ''}`} onClick={() => toggleAlert(k)}>
+            {alerts.includes(k) ? '✓' : icon} {name}
+          </button>
+        ))}
+        <span className="muted tiny">Pick any</span>
+      </div>
+
+      {error && <div className="note note-red" role="alert">{error}</div>}
+
+      <button className="go" disabled={!text.trim()} onClick={make}>Make the picture guide →</button>
+      </section>
     </div>
   )
 }

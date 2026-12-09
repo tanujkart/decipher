@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "es-en",
+  "input_preview": "Tome furosemida 40 mg por vía oral una vez al día por la mañana.",
+  "response": "Take furosemide 40 mg orally once daily in the morning."
+}

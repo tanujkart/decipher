@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "extract_medications",
+  "lang_pair": "es",
+  "input_preview": "Tome gabapentina 300 mg tres veces al día. Puede causar mareos.",
+  "response": "{\"medications\": [{\"drug\": \"gabapentin\", \"dose_value\": 300, \"dose_unit\": \"mg\", \"route\": \"oral\", \"frequency_per_day\": 3.0, \"interval_hours\": null, \"duration_days\": null, \"special_instructions\": [], \"confidence\": 0.95}], \"appointments\": [], \"warnings\": []}"
+}

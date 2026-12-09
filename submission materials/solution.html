@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>decipher: The Solution</title>
+<link rel="stylesheet" href="onepager.css">
+<style>
+  .shot { margin-top: 16px; border: 1px solid #dcd8ce; height: 2.5in; overflow: hidden; }
+  .shot img { width: 100%; display: block; margin-top: -0.56in; }
+  .caption { font-size: 8pt; color: #6b736e; margin-top: 6px; }
+
+  ol.steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 26px 1fr; font-size: 9.8pt; line-height: 1.45; }
+  ol.steps li::before { content: counter(s); font-weight: 800; letter-spacing: -1px; font-size: 15pt; color: #2f7d4f; line-height: 1.1; }
+
+  .result { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin-top: 4px; }
+  .result .num { font-weight: 800; letter-spacing: -1px; font-size: 34pt; line-height: 1; }
+  .result p { font-size: 9.8pt; color: #3c4440; }
+  .bars { margin-top: 10px; font-size: 8.6pt; color: #3c4440; }
+  .bars .row { display: grid; grid-template-columns: 1.3in 1fr 34px; align-items: center; gap: 10px; margin-bottom: 5px; }
+  .bars .track { height: 7px; background: #eeebe4; }
+  .bars .fill { height: 100%; }
+  .bars b { text-align: right; }
+</style></head>
+<body><div class="page">
+  <div class="top">
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="0" y="0" width="48" height="48" rx="12" fill="#2f7d4f" />
+        <path d="M10 8 H28 L36 16 V40 H10 Z" fill="#ffffff" />
+        <path d="M28 8 V16 H36" fill="#d7e9dd" />
+        <rect x="14" y="14" width="10" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="19.5" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="25" width="17" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <rect x="14" y="30.5" width="12" height="2.4" rx="1.2" fill="#b8c6bd" />
+        <circle cx="27" cy="27" r="8.5" fill="#fff8d6" stroke="#1d2420" stroke-width="3" />
+        <rect x="22.5" y="25.6" width="9" height="2.8" rx="1.4" fill="#2f7d4f" />
+        <line x1="33.2" y1="33.2" x2="40" y2="40" stroke="#1d2420" stroke-width="4.2" stroke-linecap="round" />
+      </svg><span>de<b>cipher</b></span></div>
+    <span class="section-name">Solution</span>
+  </div>
+
+  <h1>decipher turns discharge papers into a step-by-step picture guide.</h1>
+  <p class="lede">Staff or family paste in the instructions and pick English, Spanish or Vietnamese. A few seconds later the patient has one clear step per screen, each with a picture, plain words and a button that reads it out loud.</p>
+
+  <div class="shot"><img src="app_guide.png" alt="decipher picture guide showing step 1, Take warfarin"></div>
+  <p class="caption">A guide built from a six-medicine discharge sheet. The pill is drawn peach because 5 mg warfarin tablets are peach.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span><b>Reads the paperwork.</b> A language model pulls out each medicine, dose, appointment and warning, and keeps the exact line it came from.</span></li>
+    <li><span><b>Builds the day.</b> Plain code turns doses into a daily schedule and flags clashes or unclear timing.</span></li>
+    <li><span><b>Translates and double-checks.</b> The translation is translated back to English and compared with the original, field by field.</span></li>
+    <li><span><b>Draws each step.</b> Morning or night sky for the time, a meal for "with food", a crossed-out picture for "don't".</span></li>
+    <li><span><b>Gets a human sign-off.</b> Plans with blood thinners, insulin or opioids go to a pharmacist or nurse before release.</span></li>
+    <li><span><b>Keeps a record.</b> A tamper-evident log stores the source, every output, and who approved it and when.</span></li>
+  </ol>
+
+  <div class="cols">
+    <div>
+      <h2>Made for the person at home</h2>
+      <p>If a step doesn't make sense, an "I don't understand" button breaks it into shorter lines using only what's on the card. Doses can go straight into the phone's calendar as daily reminders, and the plan can be emailed to a family member.</p>
+    </div>
+    <div>
+      <h2>Tested for accuracy</h2>
+      <div class="result">
+        <div class="num">98%</div>
+        <p>of deliberately planted translation errors (wrong dose, frequency, drug or duration) were caught.</p>
+      </div>
+      <div class="bars">
+        <div class="row"><span>decipher</span><div class="track"><div class="fill" style="width:98%; background:#2f7d4f"></div></div><b>98%</b></div>
+        <div class="row"><span>Text-similarity check</span><div class="track"><div class="fill" style="width:20%; background:#a9b1ac"></div></div><b>20%</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>decipher</b> · Built with IBM Bob · Evaluation: 40 test cases</span>
+    <span>Tanuj Karthikeyan · Anushka Pramanik</span>
+  </div>
+</div></body></html>

@@ -1,0 +1,28 @@
+@page { size: 8.5in 11in; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 8.5in; height: 11in; }
+body {
+  font-family: -apple-system, "Helvetica Neue", "Segoe UI", sans-serif;
+  color: #222826; background: #ffffff; -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-size: 10pt; line-height: 1.5;
+}
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.75in 0.42in; display: flex; flex-direction: column; overflow: hidden; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1.5px solid #222826; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 14pt; font-weight: 600; letter-spacing: -0.3px; }
+.brand b { font-weight: 800; color: #2f7d4f; }
+.section-name { font-size: 9pt; letter-spacing: 1.5px; text-transform: uppercase; color: #5d6661; }
+
+h1 { font-weight: 800; font-size: 22pt; line-height: 1.12; letter-spacing: -0.8px; text-wrap: balance; margin-top: 20px; }
+.lede { font-size: 10.8pt; color: #3c4440; margin-top: 12px; max-width: 6.3in; }
+
+h2 { font-size: 10pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #2f7d4f; margin: 18px 0 6px; }
+p + p { margin-top: 8px; }
+sup { font-size: 7pt; color: #2f7d4f; font-weight: 700; }
+
+.rule { border-top: 1px solid #dcd8ce; margin-top: 22px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+.foot { margin-top: auto; padding-top: 10px; border-top: 1px solid #dcd8ce; display: flex; justify-content: space-between; font-size: 8pt; color: #6b736e; }
+.foot span:last-child { white-space: nowrap; padding-left: 16px; }

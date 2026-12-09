@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "back_translate",
+  "lang_pair": "vi-en",
+  "input_preview": "Uống clarithromycin 500 mg bằng đường uống mỗi 12 giờ trong 14 ngày.",
+  "response": "Take clarithromycin 500 mg orally every 12 hours for 14 days."
+}
